@@ -27,8 +27,7 @@ var canUseSpinViewer = Modernizr.backgroundsize;
 An exception has been reported that can not be determined by the above conditions. [#39](https://github.com/naver/egjs-view360/issues/39)
 
 In the Galaxy S6 Edge (5.0.2), Default Browser (3.0), the backgroundSize calculation fails in the following situations:
-  - Image type is jpeg (png is no pixel size issue)
-  - Image size exceeds 3.7 megapixels (eg 392 x 9405)
+  - Image type is **jpeg** (png is no pixel size issue) `AND` Image size exceeds **3.7 megapixels** (eg 392 x 9405)
 
 >For reference, Galaxy S6, Default Browser (3.0) works normally
 
