@@ -1,7 +1,7 @@
 
 ### SpinViewer
 
-#### 일반적인 상황
+### 일반적인 상황
 
 SpinViewer 브라우저 호환성은 [backgroundSize](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size) 라는 CSS 속성의 [지원범위](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size#Browser_compatibility)에 근거합니다. 
 
@@ -17,13 +17,13 @@ SpinViewer 브라우저 호환성은 [backgroundSize](https://developer.mozilla.
 var canUseSpinViewer = "backgroundSize" in window.body.style;
 ```
 
-`body 태그 여부와 상관없이` `실제 동작 여부`까지 확인할 수 있는 엄격한 브라우저 호환성을 체크하기 위해서는[Modernizr](https://modernizr.com/download?backgroundsize&q=background) 의 사용을 추천합니다. Modernizr 는 Feature Detection 을 위해 매우 널리 사용되는 라이브러리입니다.
+`body 태그 여부와 상관없이` `실제 동작 여부`까지 확인할 수 있는 엄격한 브라우저 호환성을 판단이 필요하다면 [Modernizr](https://modernizr.com/download?backgroundsize&q=background) 의 사용을 추천합니다. Modernizr 는 Feature Detection 을 위해 매우 널리 사용되는 라이브러리입니다.
 
 ```js
 var canUseSpinViewer = Modernizr.backgroundsize;
 ```
 
-#### 예외 상황
+### 예외 상황
 
 위의 조건으로 체크되지 않는 예외 상황이 보고되었습니다. [#39](https://github.com/naver/egjs-view360/issues/39)
 
