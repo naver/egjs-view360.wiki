@@ -13,7 +13,7 @@ The browser compatibility for the `backgroundSize` style property is as follows:
 If there is a body tag in the page, you can easily determine whether SpinViewer is enabled with the following simple conditional expression (feature detection):
 
 ```js
-var canUseSpinViewer = "backgroundSize" in window.body.style;
+var canUseSpinViewer = "backgroundSize" in document.body.style;
 ```
 
 It is recommended to use [Modernizr](https://modernizr.com/download?backgroundsize&q=background) to check for strict browser compatibility, which can be checked for `actual operation` whether or not the tag is body. Modernizr is a very popular library for feature detection.
