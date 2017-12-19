@@ -14,7 +14,7 @@ SpinViewer 브라우저 호환성은 [backgroundSize](https://developer.mozilla.
 페이지 내 body 가 존재한다고 한다면, 다음과 간단한 조건식으로 SpinViewer 사용 가능 여부를 쉽게 판단할 수 있습니다.(feature detection)
 
 ```js
-var canUseSpinViewer = "backgroundSize" in window.body.style;
+var canUseSpinViewer = "backgroundSize" in document.body.style;
 ```
 
 `body 태그 여부와 상관없이` `실제 동작 여부`까지 확인할 수 있는 엄격한 브라우저 호환성을 판단이 필요하다면 [Modernizr](https://modernizr.com/download?backgroundsize&q=background) 의 사용을 추천합니다. Modernizr 는 Feature Detection 을 위해 매우 널리 사용되는 라이브러리입니다.
