@@ -376,7 +376,7 @@ resume 이벤트는 panoViewer 의 resume() 메소드를 호출 후 모든 그�
 ```js
 // 그릴 준비가 완료되면 발생한다.
 panoViewer.on("resume", function() {
-  // resume 이벤트를 받은 후 로딩 상태를 해지
+	// resume 이벤트를 받은 후 로딩 상태를 해지
 });
 
 //resume 호출 시점에 로딩 상태 표시한 후
@@ -393,12 +393,14 @@ destroy() 혹은 suspend() 메소드를 호출할 때 발생하는 이벤트입�
 
 이 이벤트는 사용자가 suspend() 함수를 호출한 시점에 발생하기 때문에 이벤트로서의 필요성은 크지 않습니다. 현재 suspend 이벤트는 resume 과의 상대적인 시점을 이벤트로서 관리할 수 있게 하기 위한 용도로 제공하고 있습니다.
 
+```js
 panoViewer.on("suspend", function() {
-  // suspend 됨
+	// suspend 됨
 });
 
 // suspend 요청
 panoViewer.suspend();
+```
 
 ### 현재 보고 있는 방향 갱신 시점 파악하기 (viewChange 이벤트 이용)
 
@@ -408,8 +410,8 @@ viewChange 이벤트는 바라보고 있는 방향(yaw/pitch)이나 화각(fov)�
 
 ```js
 viwer.on({
-    "viewChange" : function(evt) {
-        //evt.yaw 값을 이용해 보고 있는 방향을 갱신한다.
+	"viewChange" : function(evt) {
+		//evt.yaw 값을 이용해 보고 있는 방향을 갱신한다.
 	}
 });
 ```
@@ -427,11 +429,11 @@ contentLoaded 는 이미지 혹은 비디오가 로드된 시점에 발생하는
 
 ```js
 viwer.on({
-    "contentLoaded" : function(evt) {
-        // evt.content 비디오 객체(HTMLVideoElement) 혹은 이미지 객체(Image)
+	"contentLoaded" : function(evt) {
+		// evt.content 비디오 객체(HTMLVideoElement) 혹은 이미지 객체(Image)
 		// evt.isVideo 비디오인지 여부
 		// evt.projectionType 컨텐츠의 ProjectionType
-    }
+	}
 });
 ```
 
@@ -441,9 +443,9 @@ viwer.on({
 
 ```js
 viwer.on({
-    "animationEnd" : function() {
-        // animation ended
-    }
+	"animationEnd" : function() {
+		// animation ended
+	}
 });
 ```
 
@@ -467,10 +469,15 @@ panoViewer.updateViewportDimensions();
 view360 은 다음과 같은 에러를 핸들링합니다.
 
 >10: INVALID_DEVICE: 미지원 기기
-11: NO_WEBGL: WEBGL 미지원
-12, FAIL_IMAGE_LOAD: 이미지/비디오 로드 실패
-13: FAIL_BIND_TEXTURE: 텍스쳐 바인딩 실패
-14: INVALID_RESOURCE: 리소스 지정 오류 (image 혹은 video 중 하나만 지정되어야 함)
+>
+>11: NO_WEBGL: WEBGL 미지원
+>
+>12, FAIL_IMAGE_LOAD: 이미지/비디오 로드 실패
+>
+>13: FAIL_BIND_TEXTURE: 텍스쳐 바인딩 실패
+>
+>14: INVALID_RESOURCE: 리소스 지정 오류 (image 혹은 video 중 하나만 지정되어야 함)
+>
 
 ```js
 viwer.on({
