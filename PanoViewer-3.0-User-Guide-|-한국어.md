@@ -1,4 +1,4 @@
-# PanoViewer
+# PanoViewer (RC 버전)
 ## 시작하기
 
 시작 전 알아두어야 할 것
