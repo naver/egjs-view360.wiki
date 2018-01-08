@@ -49,8 +49,6 @@ var panoViewer = new PanoViewer(container, {
             image: "/path/to/image/image.jpg" // "equirectangular" 타입의 이미지를 지정한다.
       }
 );
-	
-panoViewer.resume();
 </script>
 
 </body>
@@ -104,8 +102,6 @@ const panoViewer = new PanoViewer(container, {
             video: videoTag // 이미지 태그를 지정한다.
       }
 );
-	
-panoViewer.resume();//반드시 호출해야 진행된다.
 </script>
 
 </body>
@@ -133,7 +129,6 @@ panoViewer.resume();//반드시 호출해야 진행된다.
 		image: "/path/to/image/image.jpg"
 	  }
 	);
-	panoViewer.resume();
 </script>
 ```
 ### es6
@@ -148,7 +143,6 @@ const panoViewer = new PanoViewer(
 	image: "/path/to/image/image.jpg"
   }
 );
-panoViewer.resume();
 ```
 
 ## 사용 사례
@@ -170,7 +164,6 @@ var panoViewer = new PanoViewer(
 		projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP // 혹은 "vertical_cubestrip";
 	}
 );
-panoViewer.resume();
 ```
 
 panoViewer 초기화 후에는 `setImage`  메소드를 통해 이미지를 재지정 할 수 있습니다. 이때 두 번째 인자에는 projectionType 을 옵셔널하게 지정할 수 있으며 기본값은 PanoViewer.ProjectionType.EQUIRECTANGULAR(상수값) 혹은 "equirectangular"(문자열) 입니다.
@@ -208,7 +201,6 @@ var panoViewer = new PanoViewer(
 		/* projection 타입을 지정하지 않은 경우 equirectangular 형태의 projectionType 을 사용한다.*/
 	}
 );
-panoViewer.resume();
 ```
 
 video 속성은 다음과 같은 형태로 지정도 가능합니다.
@@ -266,7 +258,6 @@ var panoViewer = new PanoViewer(
 		/* projection 타입을 지정하지 않은 경우 equirectangular 형태의 projectionType 을 사용한다.*/
 	}
 );
-panoViewer.resume();
 ```
 
 getVideo() 를 호출하면 [비디오 태그(객체)](https://www.w3.org/TR/2011/WD-html5-20110113/video.html)정보를 구할 수 있습니다.
@@ -367,40 +358,23 @@ var panoViewer = new PanoViewer(
 
 ## 이벤트/에러 핸들링
 
-### 로딩 상태 표시 시점 파악하기 (resume 이벤트 이용)
+### 로딩 상태 표시 시점 파악하기 (ready 이벤트 이용)
 
-resume 이벤트는 panoViewer 의 resume() 메소드를 호출 후 모든 그리기 준비가 완료된 상황에서 발생하는 이벤트입니다.
+`ready` 이벤트는 panoViewer 의 인스턴스 생성 후 모든 그리기 준비가 완료된 상황에서 발생하는 이벤트입니다.
 
-이미지가 정상적으로 로드된 후 WebGL 텍스쳐 바인딩 과정까지 끝났음을 의미합니다. 이 과정은 전 과정에서 가장 오랜 시간이 걸리는 구간이기 때문에 로딩 상태를 표시하는 것이 좋습니다. 만약 로딩 상태를 표시한 경우라면 resume 이벤트를 받은 후 로딩 상태를 끄면 됩니다.
+이미지가 정상적으로 로드된 후 WebGL 텍스쳐 바인딩 과정까지 끝났음을 의미합니다. 이 과정은 전 과정에서 가장 오랜 시간이 걸리는 구간이기 때문에 로딩 상태를 표시하는 것이 좋습니다. 만약 로딩 상태를 표시한 경우라면 `ready` 이벤트를 받은 후 로딩 상태를 끄면 됩니다.
 
 ```js
-// 그릴 준비가 완료되면 발생한다.
-panoViewer.on("resume", function() {
-	// resume 이벤트를 받은 후 로딩 상태를 해지
-});
+// panoViewer 인스턴스 생성 시점에 로딩 상태 표시한 후
 
-//resume 호출 시점에 로딩 상태 표시한 후
-panoViewer.resume();
+// 그릴 준비가 완료되면 발생한다.
+panoViewer.on("ready", function() {
+	// ready 이벤트를 받은 후 로딩 상태를 해지
+});
 ```
 
 #### 예제 보러가기
   - [Loading indicater](https://naver.github.io/egjs-view360/examples/loading_indicater.html)
-
-### 리소스 해지 시점 파악하기 (suspend 이벤트 이용)
-
-destroy() 혹은 suspend() 메소드를 호출할 때 발생하는 이벤트입니다.
-사용자가 `suspend()` 메소드를 호출하면 WebGL 컨텍스트를 삭제하고 렌더링을 중지합니다. 더불어 사용자 상호작용을 차단합니다.
-
-이 이벤트는 사용자가 suspend() 함수를 호출한 시점에 발생하기 때문에 이벤트로서의 필요성은 크지 않습니다. 현재 suspend 이벤트는 resume 과의 상대적인 시점을 이벤트로서 관리할 수 있게 하기 위한 용도로 제공하고 있습니다.
-
-```js
-panoViewer.on("suspend", function() {
-	// suspend 됨
-});
-
-// suspend 요청
-panoViewer.suspend();
-```
 
 ### 현재 보고 있는 방향 갱신 시점 파악하기 (viewChange 이벤트 이용)
 
@@ -478,6 +452,9 @@ view360 은 다음과 같은 에러를 핸들링합니다.
 >
 >14: INVALID_RESOURCE: 리소스 지정 오류 (image 혹은 video 중 하나만 지정되어야 함)
 >
+>15: RENDERING_CONTEXT_LOST: WebGL 컨텍스트 해지
+
+#### 텍스처 바인딩 오류 시점 파악하기
 
 ```js
 viwer.on({
@@ -485,6 +462,20 @@ viwer.on({
             // err.type === 13
             // err.message === "failed to bind texture"
       }
+});
+```
+
+#### rendering context lost 오류 시점 파악하기
+
+다수의 인스턴스를 생성하다보면 브라우저가 가장 오래된 WebGL 컨텍스트를 삭제하고 렌더링을 중지합니다. PanoViewer 는 이 상황에 대응하여 자동으로 사용자 인터렉션 비활성화 작업을 하는 작업을 수행합니다.
+
+하지만 개발자 또한 비활성화된 뷰어에 대해 UI변경작업을 해야하기 때문에 강제로 렌더링 컨텍스트가 회수되는 시점을 알아야할 필요가 있습니다.  이 시점알림은 error 이벤트를 통해 제공됩니다. rendering context lost 로 인한 에러 이벤트일 경우 이벤트 객체의 type 프러퍼티의 값이 15 입니다.
+
+```js
+panoViewer.on("error", function(e) {
+	if (e.type === 15) { // rendering context lost 발생
+		// 비활성화 대응 작업 
+	}
 });
 ```
 
