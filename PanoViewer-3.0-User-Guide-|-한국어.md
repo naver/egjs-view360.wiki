@@ -55,8 +55,6 @@ var panoViewer = new PanoViewer(container, {
 </html>
 ```
 
-이때 반드시 resume() 메소드를 호출해야 Viewer 영역에 표시된다는 점을 유의해 주세요.
-
 #### 예제 보러 가기
   - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_image.html)
 
@@ -326,7 +324,7 @@ panoViewer.setFov(45);
 panoViewer.lookAt({yaw: 30}, 1000);
 ```
 
-`lookAt()` 은 `setYaw()`, `setPitch()`, `setFov()` 와 동일하게 각도를 변경할 수 있습니다. 하지만 `lookAt()`은 yaw/pitch/fov 를 한번에 설정하고, 움직일 할 시간을 지정할 수 있는 편의성을 제공합니다.
+`lookAt()` 은 `setYaw()`, `setPitch()`, `setFov()` 와 동일하게 각도를 변경할 수 있습니다. 하지만 `lookAt()`은 yaw/pitch/fov 를 한번에 설정하고, 움직일(애니메이션) 시간을 지정할 수 있는 편의성을 제공합니다.
 
 ##### 예제 보러가기
   - [Change direction](https://naver.github.io/egjs-view360/examples/change_direction.html)
