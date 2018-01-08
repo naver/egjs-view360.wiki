@@ -50,15 +50,11 @@ var panoViewer = new PanoViewer(container, {
     image: "/path/to/image/image.jpg" // Specifies an image of the "equirectangular" type.
   }
 );
-	
-panoViewer.resume();
 </script>
 
 </body>
 </html>
 ```
-
-Note that you must call the resume () method to see it in the Viewer area.
 
 #### Go to Example
    - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_image.html)
@@ -105,8 +101,6 @@ const panoViewer = new PanoViewer(container, {
     video: videoTag // Specify an image tag.
   }
 );
-	
-panoViewer.resume();//It must be called to proceed.
 </script>
 
 </body>
@@ -134,7 +128,6 @@ panoViewer.resume();//It must be called to proceed.
 		image: "/path/to/image/image.jpg"
 	  }
 	);
-	panoViewer.resume();
 </script>
 ```
 ### es6
@@ -149,7 +142,6 @@ const panoViewer = new PanoViewer(
 	image: "/path/to/image/image.jpg"
   }
 );
-panoViewer.resume();
 ```
 
 ## Use case
@@ -171,7 +163,6 @@ var panoViewer = new PanoViewer(
 		projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP //or "vertical_cubestrip";
 	}
 );
-panoViewer.resume();
 ```
 
 After initializing panoViewer, you can override the image using the `setImage` method. At this time, projectionType can be optionally specified for the second argument. The default value is PanoViewer.ProjectionType.EQUIRECTANGULAR (constant value) or "equirectangular" (string).
@@ -209,7 +200,6 @@ var panoViewer = new PanoViewer(
 		/* If you do not specify a projection type, use an equirectangular projectionType.*/
 	}
 );
-panoViewer.resume();
 ```
 
 The video attribute can also be specified in the following form:
@@ -269,7 +259,6 @@ var panoViewer = new PanoViewer(
 		/* If you do not specify a projection type, use an equirectangular projectionType*/
 	}
 );
-panoViewer.resume();
 ```
 
 You can get information about [Video tag (object)](https://www.w3.org/TR/2011/WD-html5-20110113/video.html) by calling `getVideo()`.
@@ -367,40 +356,23 @@ var panoViewer = new PanoViewer(container, {
  
 ## Event / error handling
 
-### Identify when loading status is displayed (using resume event)
+### Identify when loading status is displayed (using ready event)
 
-The resume event is an event that occurs after a call to the resume () method of the panoViewer is complete and all the drawing is ready.
+The `ready` event is an event that occurs after panoViewer is initialized and all the drawing is ready.
 
-This means that the WebGL texture binding process is finished after the image loads successfully. This is the most time-consuming part of the process, so it's a good idea to show the loading status. If the loading status is displayed, you can turn off the loading status after receiving the resume event.
+This means that the WebGL texture binding process is finished after the image loads successfully. This is the most time-consuming part of the process, so it's a good idea to show the loading status. If the loading status is displayed, you can turn off the loading status after receiving the `ready` event.
 
 ```js
-// It occurs when the preparation for drawing is completed.
-panoViewer.on("resume", function() {
-  // After receiving the resume event, set the loading state to off
-});
+// Show loading status when creating panoViewer
 
-// Show loading status at resume call
-panoViewer.resume();
+// It occurs when the preparation for drawing is completed.
+panoViewer.on("ready", function() {
+  // After receiving the ready event, set the loading state to off
+});
 ```
 
 #### Go to Example
   - [Loading indicater](https://naver.github.io/egjs-view360/examples/loading_indicater.html)
-
-### Identifying the point of resource termination (using the suspend event)
-
-This event is raised when the destroy () or suspend () method is called.
-When the user calls the `suspend ()` method, it drops the WebGL context and stops rendering. In addition, it blocks user interaction.
-
-This event is not needed as an event because it occurs when the user calls the suspend () function. The current suspend event is provided for the purpose of managing the point of time relative to the resume as an event.
-
-```js
-panoViewer.on("suspend", function() {
-  // suspend complete
-});
-
-// Request suspend
-panoViewer.suspend();
-```
 
 ### Identify the direction of the current direction update (using the viewChange event)
 
@@ -479,11 +451,28 @@ view360 handles the following errors:
 >14: INVALID_RESOURCE: Resource assignment error (only one of image or video must be specified)
 >
 
+#### Handling texture binding failure
+
 ```js
 viwer.on({
     "error" : function(err) {
         // err.type === 13
         // err.message === "failed to bind texture"
+});
+```
+
+#### Handling rendering context lost
+
+When you create multiple viewer instances, the browser deletes the oldest WebGL context and stops rendering.
+PanoViewer responds to this situation and automatically disables user interaction.
+
+However, developers will also need to make UI changes to disabled viewers, so it is necessary to know when the rendering context is lost. This point of view notification is provided through the error event. If the event is an error event caused by rendering context lost, the value of the type property of the event object is 15.
+
+```js
+panoViewer.on("error", function(e) {
+    if (e.type === 15) { // rendering context lost
+        // make UI changes on rendering context lost
+    }
 });
 ```
 
