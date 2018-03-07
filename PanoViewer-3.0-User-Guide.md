@@ -1,19 +1,19 @@
 # PanoViewer 3.0 (Currently RC)
 ## Getting Started
 
-Things to know before you start
+**Things to know before you start**
   - By default, WebGL only accepts images from the same origin.
   - If you are using an image from another origin, you must configure CORS on the image server.
 
-The same origin must match the following:
+**The same origin must match the following:**
 
-  1. Protocol
-  2. Host Name
-  3. Port
+>1. Protocol
+>2. Host Name
+>3. Port
 
 Ref: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
 
-### Loading 360-degree photos
+### 1. Loading 360-degree photos
 
 If equirectangular 360 degree photos([Ref](https://en.wikipedia.org/wiki/List_of_map_projections)) are ready, then half has already been done.
 
@@ -59,7 +59,7 @@ var panoViewer = new PanoViewer(container, {
 #### Go to Example
    - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_image.html)
 
-### Loading a 360-degree video
+### 2. Loading a 360-degree video
 
 view360 supports 360 videos as well as 360 images.
 
@@ -109,10 +109,10 @@ const panoViewer = new PanoViewer(container, {
 
 #### Go to Example
    - [360 Video (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_video.html)
-   
+
 ## Usage in es5 & es6 environment
 
-### es5
+### 1. es5
 
 ```html
 <script src="//naver.github.io/egjs-view360/release/latest/dist/PanoViewer/view360.panoviewer.pkgd.min.js"></script>
@@ -130,7 +130,7 @@ const panoViewer = new PanoViewer(container, {
 	);
 </script>
 ```
-### es6
+### 2. es6
 
 ```js
 import {PanoViewer} from "@egjs/view360"
@@ -144,11 +144,19 @@ const panoViewer = new PanoViewer(
 );
 ```
 
-## Use case
+## Option usage
 
-### Specifying the content type
+### 1. Specifying the content type
 
 > [Supported Projection Type](https://github.com/naver/egjs-view360/wiki/Supported-Projection-Type)
+
+
+
+**Related Options**
+
+> 1. projectionType
+> 2. image
+> 3. video
 
 #### Loading Cubestip projection type images
 
@@ -178,18 +186,19 @@ panoViewer.setImage("/path/to/image/image.jpg", {
 
 #### Loading video by specifying a video URL
 
-The video property of the constructor option (second parameter) allows you to display 360 videos. (Note, however, that you can not specify the image and video attributes together.)
+The video property of the constructor option (second parameter) allows you to display 360 videos. 
+
+> Note, however, that you can not specify the image and video attributes together.
 
 In our basic example, we have assigned the video tag to the video property.
-PanoViewer also supports video URL input for your convenience.
+PanoViewer also supports video `URL` input for your convenience.
 
 Below is an example of passing object information of type `{src, type}` as an array.
 
 ```js
 // create PanoViewer with option
 var panoViewer = new PanoViewer(
-	document.getElementById("myPanoViewer"),
-	{
+	document.getElementById("myPanoViewer"),{
 		video: [{
 			src: "/path/to/video/video.mp4"
 			type: "video/mp4"
@@ -269,7 +278,18 @@ var videoTag = panoViewer.getVideo();
 videoTag.play(); // play video!
 ```
 
-### Changing the View
+
+
+### 2. Changing the View
+
+**Related Options**
+
+> 1. yaw
+> 2. pitch
+> 3. fov
+> 4. yawRange
+> 5. pitchRange
+> 6. fovRange
 
 To change the field of view, you first need to understand the terms yaw / pitch / fov. In short, you can understand:
 
@@ -333,6 +353,8 @@ panoViewer.lookAt({yaw: 30}, 1000);
 
 #### Restricting movement
 
+> In VR mode, yaw and pitch angle can not be limited.
+
 By specifying yawRange, pitchRange, and fovRange, you can limit the angle of movement.
 
 By default yawRange is from -180 to +180, pitchRange is from -90 to +90 degrees, and fovRange is from 30 to 110 degrees.
@@ -353,10 +375,72 @@ var panoViewer = new PanoViewer(container, {
 
 ##### Go to Example
   - [Constraint angle for partial panorama ](https://naver.github.io/egjs-view360/examples/partial_panorama.html)
- 
+
+
+
+### 3. Changing the View by Motion
+
+**Related Options**
+
+> gyroMode
+
+If your device provides a motion sensor (gyro sensor, acceleration sensor), you can change the view using the motion of the device.
+
+#### yawPitch Mode
+
+This is a method to control yaw and pitch using motion of device.
+
+```js
+var panoViewer = new PanoViewer(container, {
+		image: "/path/to/image/image.jpg",
+		gyroMode: "yawPitch"
+	});
+
+// Or you can set by method
+panoViewer.setGyroMode("yawPitch");
+```
+
+The gamma of the device is based on the y-axis, which is reflected in `yaw`, and the rotation value (beta) around the x-axis of the device is reflected in the `pitch`. (See [Device Orientation and Motion](https://developers.google.com/web/fundamentals/native-hardware/device-orientation))
+
+For example, if you rotate the device to the left relative to the y axis, the Viewer rotates the yaw value to the right, which is the opposite direction of the rotation, so you can see the view in the left direction.
+
+#### VR Mode
+
+It controls yaw, pitch and `roll` by using motion of device.
+
+```js
+var panoViewer = new PanoViewer(container, {
+		image: "/path/to/image/image.jpg",
+		gyroMode: "VR"
+	});
+
+// Or you can set by method
+panoViewer.setGyroMode("VR");
+```
+
+The difference from `yawPitch` mode is when the screen is tilted horizontally. The `yawPitch` mode does not change the roll rotation value, so if you rotate the screen horizontally, the image shown will follow the screen rotation of the device. On the other hand, the `VR` mode rotates according to the screen rotation of the device, so the image remains as it is when the screen is rotated horizontally.
+
+
+
+#### Motion disable Mode
+
+If you do not want to reflect the motion of the device, you can disable the motion as follows.
+
+```js
+var panoViewer = new PanoViewer(container, {
+		image: "/path/to/image/image.jpg",
+		gyroMode: "none"
+	});
+
+// Or you can set by method
+panoViewer.setGyroMode("none");
+```
+
+
+
 ## Event / error handling
 
-### Identify when loading status is displayed (using ready event)
+### 1. Identify when loading status is displayed (using ready event)
 
 The `ready` event is an event that occurs after panoViewer is initialized and all the drawing is ready.
 
@@ -374,7 +458,7 @@ panoViewer.on("ready", function() {
 #### Go to Example
   - [Loading indicater](https://naver.github.io/egjs-view360/examples/loading_indicater.html)
 
-### Identify the direction of the current direction update (using the viewChange event)
+### 2. Identify the direction of the current direction update (using the viewChange event)
 
 The viewChange event is an event that occurs when the orientation (yaw / pitch) or view angle (fov) changes.
 
@@ -391,25 +475,7 @@ viwer.on({
 #### Go to Example
   - [Compass](https://naver.github.io/egjs-view360/examples/compass.html)
 
-### Determine when image loads (using the contentLoaded event)
-
-contentLoaded is an event that occurs when an image or video is loaded.
-
-The video raises the `contentLoaded` event when:
-   - If the video is in a state where it can draw the current frame (HAVE_CURRENT_DATA)
-   - or if the video has a loadeddata event
-
-```js
-viwer.on({
-    "contentLoaded" : function(evt) {
-        // evt.content: A video object (HTMLVideoElement) or an image object (Image)
-		// evt.isVideo: Whether the content is video
-		// evt.projectionType: ProjectionType of the content
-    }
-});
-```
-
-### Determine when animation stops moving (using the animationEnd event)
+### 3. Determine when animation stops moving (using the animationEnd event)
 
 Animation is performed when a user causes inertial movement through a strong gesture, or when the user requests the lookAt () method to move the screen for a period of time. The event that occurs at the end of this animation is animationEnd.
 
@@ -421,7 +487,7 @@ viwer.on({
 });
 ```
 
-### Resizing (using window.resize event)
+### 4. Resizing (using window.resize event)
 
 If you need to resize the viewer, you should call `updateViewportDimensions ()`.
 
@@ -433,7 +499,7 @@ panoViewer.updateViewportDimensions({width: 300, height: 200});
   - [Responsive](https://naver.github.io/egjs-view360/examples/responsive.html)
 
 
-### Handling errors (using the error event)
+### 5. Handling errors (using the error event)
 
 Raises an error event when an error occurs.
 

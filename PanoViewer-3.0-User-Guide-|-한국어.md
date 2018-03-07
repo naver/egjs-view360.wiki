@@ -1,19 +1,19 @@
 # PanoViewer (RC 버전)
-## 시작하기
+## 기본 사용법
 
-시작 전 알아두어야 할 것
+**사전 지식**
   - WebGL 은 기본적으로 `동일한 출처(Origin)`의  이미지만 허용합니다.
   - 만약 `다른 출처(Origin)`이미지를 사용하는 경우 이미지 제공 서버에서 CORS 설정을 해주어야 합니다.
 
-출처(Origin) 동일의 기준
+**출처(Origin) 동일의 기준**
 
-  1. 프로토콜
-  2. 호스트명
-  3. 포트
+> 1. 프로토콜
+> 2. 호스트 명
+> 3. 포트
 
 참고: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
 
-### 360도 사진 로딩하기
+### 1. 사진 로딩하기
 
 Equirectangular 형태의 360도 사진([참고](https://en.wikipedia.org/wiki/List_of_map_projections))이 준비되었다면 이미 절반은 진행한 것입니다. 
 
@@ -58,11 +58,11 @@ var panoViewer = new PanoViewer(container, {
 #### 예제 보러 가기
   - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_image.html)
 
-### 360도 비디오 로딩하기
+### 2. 비디오 로딩하기
 
 view360 은 360 이미지 뿐만 아니라 360 동영상도 지원합니다.
 
-비디오 로딩 방법은 이미지 로딩하는 방법과 유사합니다. 다른 점은 이미지를 로딩하는 경우 생성자의 옵션 중 image 속성에 값을 지정해야하지만 비디오를 로딩하는 경우 생성자의 옵션중 video 속성을 지정해야 합니다.
+비디오 로딩 방법은 이미지 로딩하는 방법과 유사합니다. 다른 점은 이미지를 로딩하는 경우 생성자의 옵션 중 `image` 속성에 값을 지정하는 대신 비디오를 로딩하는 경우 생성자의 옵션중 `video` 속성을 지정해야 합니다.
 
 아래 예제에서는 재생하고자하는 비디오 태그를 video 속성에 지정한 예입니다.
 
@@ -109,9 +109,11 @@ const panoViewer = new PanoViewer(container, {
 #### 예제 보러 가기
   - [360 Video (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_video.html)
 
+
+
 ## es5 & es6 환경에서 사용법
 
-### es5
+### 1. es5
 
 ```html
 <script src="//naver.github.io/egjs-view360/release/3.0.0-rc/dist/PanoViewer/view360.panoviewer.pkgd.min.js"></script>
@@ -129,7 +131,7 @@ const panoViewer = new PanoViewer(container, {
 	);
 </script>
 ```
-### es6
+### 2. es6
 
 ```js
 import {PanoViewer} from "@egjs/view360"
@@ -143,11 +145,21 @@ const panoViewer = new PanoViewer(
 );
 ```
 
-## 사용 사례
 
-### 컨텐트 타입 지정하기
+
+## 주요 옵션 사용법
+
+### 1. 컨텐트 타입 지정하기
 
 > [지원가능한 프로젝션 타입](https://github.com/naver/egjs-view360/wiki/Supported-Projection-Type-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4)
+
+
+
+**관련 옵션**
+
+> 1. projectionType
+> 2. image
+> 3. video
 
 #### Cubestip 프로젝션 타입의 이미지 로딩하기
 
@@ -177,18 +189,19 @@ panoViewer.setImage("/path/to/image/image.jpg", {
 
 #### video URL 을 지정하여 비디오 로딩하기
 
-생성자 옵션(2번째 파라미터)의 video 속성을 통해 360 video 를 보여줄 수 있습니다. (단, image 속성과 video 속성을 함께 지정하는 것은 허용하지 않습니다.)
+생성자 옵션(2번째 파라미터)의 video 속성을 통해 360 video 를 보여줄 수 있습니다. 
+
+> 단, image 속성과 video 속성을 함께 지정하는 것은 허용하지 않습니다.
 
 기본예제에서는 video 속성에 video 태그를 지정하였습니다.
-PanoViewer 는 사용자 편의를 위해 비디오 URL 을 입력하는 방식도 지원합니다.
+PanoViewer 는 사용자 편의를 위해 비디오 `URL` 을 입력하는 방식도 지원합니다.
 
 아래에는 `{src, type}` 형태의 객체 정보를 배열로 전달한 예 입니다.
 
 ```js
 // create PanoViewer with option
 var panoViewer = new PanoViewer(
-	document.getElementById("myPanoViewer"),
-	{
+	document.getElementById("myPanoViewer"),{
 		video: [{
 			src: "/path/to/video/video.mp4"
 			type: "video/mp4"
@@ -201,7 +214,7 @@ var panoViewer = new PanoViewer(
 );
 ```
 
-video 속성은 다음과 같은 형태로 지정도 가능합니다.
+video 속성은 다음과 같은 형식를 모두 지원합니다.
 
 ```js
 // 1. 비디오 태그 
@@ -265,7 +278,15 @@ var videoTag = panoViewer.getVideo();
 videoTag.play();
 ```
 
-### 시야(View) 변경 하기
+
+
+### 2. 시야(View) 변경 하기
+
+**관련 옵션**
+
+> 1. yaw
+> 2. pitch
+> 3. fov
 
 시야 변경을 위해서는 먼저 yaw/pitch/fov 의 용어를 이해할 필요가 있습니다. 간단히 설명하면 다음과 같이 이해할 수 있습니다.
 
@@ -329,9 +350,11 @@ panoViewer.lookAt({yaw: 30}, 1000);
 ##### 예제 보러가기
   - [Change direction](https://naver.github.io/egjs-view360/examples/change_direction.html)
 
-#### 움직임 제한하기
+#### 시야/움직임 각도 제한하기
 
-yawRange, pitchRange, fovRange 를 지정함으로서  움직이는 각도를 제한할 수 있습니다.
+> 단, VR 모드인 경우 yaw, pitch 각도를 제한할 수 없습니다.
+
+yawRange, pitchRange, fovRange 를 지정함으로서  움직이는 각도(시야)를 제한할 수 있습니다.
 
 기본적으로 yawRange 는 -180 도 부터 +180, pitchRange 는 -90 도에서 +90도, 그리고 fovRange 는 30도 부터 110도로 지정되어 있습니다.
 
@@ -354,9 +377,74 @@ var panoViewer = new PanoViewer(
 ##### 예제 보러가기
   - [Constraint angle for partial panorama ](https://naver.github.io/egjs-view360/examples/partial_panorama.html)
 
+
+
+
+### 3. 움직임에 의한 시야 변경 방식
+
+**관련 옵션**
+
+> - gyroMode
+
+단말이 움직임 감지 센서(자이로 센서, 가속도 센서)를 제공하는 경우 단말의 움직임을 이용하여 시야(View)를 변경할 수 있습니다.
+
+#### yawPitch 모드
+
+기기의 움직임을 이용해  yaw 와 pitch 를 제어하는 방식입니다.
+
+```js
+var panoViewer = new PanoViewer(container, {
+            image: "/path/to/image/image.jpg",
+    		gyroMode: "yawPitch"
+      }
+);
+
+// 혹은 다음과 같이 변경할 수 있습니다.
+panoViewer.setGyroMode("yawPitch");
+```
+
+기기의 y축을 기준으로 한 회전 값(gamma)을 yaw, 기기의 x축을 기준으로 한 회전 값(beta) 을 pitch 에 반영합니다. ([기기 방향 및 모션](https://developers.google.com/web/fundamentals/native-hardware/device-orientation) 참고)
+
+예를 들어 기기를 y 축을 기준으로 왼쪽 방향으로 회전 시키면 뷰어는 왼쪽 방향에 있는 시야를 볼 수 있도록 yaw 값을 회전 방향에 역방향인 오른쪽으로 회전 시킵니다.
+
+#### VR 모드
+
+기기의 움직임을 이용해 yaw, pitch 그리고 roll 까지 제어하는 방식입니다.
+
+```js
+var panoViewer = new PanoViewer(container, {
+            image: "/path/to/image/image.jpg",
+    		gyroMode: "VR"
+      }
+);
+
+// 혹은 다음과 같이 변경할 수 있습니다.
+panoViewer.setGyroMode("VR");
+```
+
+`yawPitch` 모드와는 차이는 화면을 가로로 기울였을때 두드러집니다. `yawPitch` 모드는 roll 회전 값을 변경 하지 않기 때문에 화면을 가로로 돌린 경우 보여지는 영상이 기기의 화면 회전을 그대로 따라갑니다. 반면 `VR` 모드는 기기의 화면 회전에 따라 roll 회전하기 때문에 화면을 가로로 돌리더라도 영상은 그대로 유지됩니다.
+
+#### 움직임 무효화
+
+기기의 움직임을 반영하고 싶지 않은 경우 다음과 같이 움직임을 무효화할 수 있습니다.
+
+```js
+var panoViewer = new PanoViewer(container, {
+            image: "/path/to/image/image.jpg",
+    		gyroMode: "none"
+      }
+);
+
+// 혹은 다음과 같이 변경할 수 있습니다.
+panoViewer.setGyroMode("none");
+```
+
+### 
+
+
 ## 이벤트/에러 핸들링
 
-### 로딩 상태 표시 시점 파악하기 (ready 이벤트 이용)
+### 1. 로딩 상태 표시 시점 파악하기 (ready 이벤트 이용)
 
 `ready` 이벤트는 panoViewer 의 인스턴스 생성 후 모든 그리기 준비가 완료된 상황에서 발생하는 이벤트입니다.
 
@@ -374,7 +462,7 @@ panoViewer.on("ready", function() {
 #### 예제 보러가기
   - [Loading indicater](https://naver.github.io/egjs-view360/examples/loading_indicater.html)
 
-### 현재 보고 있는 방향 갱신 시점 파악하기 (viewChange 이벤트 이용)
+### 2. 현재 보고 있는 방향 갱신 시점 파악하기 (viewChange 이벤트 이용)
 
 viewChange 이벤트는 바라보고 있는 방향(yaw/pitch)이나 화각(fov)이 변경되었을때 발생하는 이벤트입니다.
 
@@ -391,25 +479,7 @@ viwer.on({
 #### 예제 보러가기
   - [Compass](https://naver.github.io/egjs-view360/examples/compass.html)
 
-### 이미지 로드 시점을 파악하기 (contentLoaded 이벤트 이용)
-
-contentLoaded 는 이미지 혹은 비디오가 로드된 시점에 발생하는 이벤트입니다. 
-
-비디오는 다음 경우에 `contentLoaded` 이벤트를 발생합니다.
-  - 비디오가 현재 프레임을 그릴 수 있는 상태(HAVE_CURRENT_DATA)가 된 경우
-  - 혹은 비디오에서 loadeddata 이벤트가 발생한 경우
-
-```js
-viwer.on({
-	"contentLoaded" : function(evt) {
-		// evt.content 비디오 객체(HTMLVideoElement) 혹은 이미지 객체(Image)
-		// evt.isVideo 비디오인지 여부
-		// evt.projectionType 컨텐츠의 ProjectionType
-	}
-});
-```
-
-### 애니메이션 움직임이 멈춘 시점 파악하기 (animationEnd 이벤트 이용)
+### 3. 애니메이션 움직임이 멈춘 시점 파악하기 (animationEnd 이벤트 이용)
 
 사용자가 강한 제스처를 통해 관성 움직임을  유발한 경우나 lookAt() 메소드를 통해 일정 시간동안 화면을 이동하라고 요청한 경우 애니메이션이 수행됩니다. 이 애니메이션이 종료된 시점에 발생하는 이벤트가 animationEnd 입니다.
 
@@ -421,7 +491,7 @@ viwer.on({
 });
 ```
 
-### 리사이즈 대응하기 (window.resize 이벤트 이용)
+### 4. 리사이즈 대응하기 (window.resize 이벤트 이용)
 
 뷰어 크기 변경이 필요한 경우 `updateViewportDimensions()`을 호출해 주어야 합니다.
 
@@ -433,7 +503,7 @@ panoViewer.updateViewportDimensions();
   - [Responsive](https://naver.github.io/egjs-view360/examples/responsive.html)
 
 
-### 에러 처리하기 (error 이벤트 이용)
+### 5. 에러 처리하기 (error 이벤트 이용)
 
 에러 발생 시 error 이벤트를 발생시킵니다.
 
