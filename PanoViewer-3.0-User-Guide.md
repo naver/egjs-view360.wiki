@@ -477,7 +477,7 @@ Or you can use the setter method.
 panoViewer.setTouchDirection(PanoViewer.TOUCH_DIRECTION.ALL)
 ```
 
-#### Enabling Touch Recognition for Selected Direction
+#### Constraint Touch Recognition to Selected Direction
 
 You can set constraint for touch recognition by direction. You can choose between horizontal or vertical constraint.
 If you want to control only the camera's yaw angle by the gesture, you can use `PanoViewer.TOUCH_DIRECTION.YAW` as a value of `touchDirection` option.
