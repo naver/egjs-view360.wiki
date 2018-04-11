@@ -390,12 +390,12 @@ var panoViewer = new PanoViewer(
 
 #### yawPitch 모드
 
-기기의 움직임을 이용해  yaw 와 pitch 를 제어하는 방식입니다.
+기기의 움직임을 이용해  yaw (기기의 y축 회전) 와 pitch (기기의 x축 회전)를 제어하는 방식입니다.
 
 ```js
 var panoViewer = new PanoViewer(container, {
             image: "/path/to/image/image.jpg",
-    		gyroMode: "yawPitch"
+            gyroMode: "yawPitch"
       }
 );
 
@@ -414,7 +414,7 @@ panoViewer.setGyroMode("yawPitch");
 ```js
 var panoViewer = new PanoViewer(container, {
             image: "/path/to/image/image.jpg",
-    		gyroMode: "VR"
+            gyroMode: "VR"
       }
 );
 
