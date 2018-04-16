@@ -1,4 +1,4 @@
-# PanoViewer 3.0 (Currently RC)
+# PanoViewer 3.0
 ## Getting Started
 
 **Things to know before you start**
