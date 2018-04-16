@@ -168,16 +168,16 @@ var panoViewer = new PanoViewer(
 	document.getElementById("myPanoViewer"),
 	{
 		image: "/path/to/image/image.jpg",
-		projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP //or "vertical_cubestrip";
+		projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP //or "vertical_cubestrip";
 	}
 );
 ```
 
-After initializing panoViewer, you can override the image using the `setImage` method. At this time, projectionType can be optionally specified for the second argument. The default value is PanoViewer.ProjectionType.EQUIRECTANGULAR (constant value) or "equirectangular" (string).
+After initializing panoViewer, you can override the image using the `setImage` method. At this time, projectionType can be optionally specified for the second argument. The default value is PanoViewer.PROJECTION_TYPE.EQUIRECTANGULAR (constant value) or "equirectangular" (string).
 
 ```js
 panoViewer.setImage("/path/to/image/image.jpg", {
-	projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP
+	projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP
 });
 ```
 
@@ -238,11 +238,11 @@ video: [{
 
 As with images, it also provides methods for specifying video. 
 
-The first argument of the method supports the same type that can be specified in the video attribute of the constructor. The second argument can optionally specify projectionType, which defaults to PanoViewer.ProjectionType.EQUIRECTANGULAR (constant) or "equirectangular" (string).
+The first argument of the method supports the same type that can be specified in the video attribute of the constructor. The second argument can optionally specify projectionType, which defaults to PanoViewer.PROJECTION_TYPE.EQUIRECTANGULAR (constant) or "equirectangular" (string).
 
 ```js
 panoViewer.setVideo("/path/to/image/image.jpg", {
-	projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP
+	projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP
 });
 ```
 

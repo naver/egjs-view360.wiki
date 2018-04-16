@@ -171,16 +171,16 @@ var panoViewer = new PanoViewer(
 	document.getElementById("myPanoViewer"),
 	{
 		image: "/path/to/image/image.jpg",
-		projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP // 혹은 "vertical_cubestrip";
+		projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP // 혹은 "vertical_cubestrip";
 	}
 );
 ```
 
-panoViewer 초기화 후에는 `setImage`  메소드를 통해 이미지를 재지정 할 수 있습니다. 이때 두 번째 인자에는 projectionType 을 옵셔널하게 지정할 수 있으며 기본값은 PanoViewer.ProjectionType.EQUIRECTANGULAR(상수값) 혹은 "equirectangular"(문자열) 입니다.
+panoViewer 초기화 후에는 `setImage`  메소드를 통해 이미지를 재지정 할 수 있습니다. 이때 두 번째 인자에는 projectionType 을 옵셔널하게 지정할 수 있으며 기본값은 PanoViewer.PROJECTION_TYPE.EQUIRECTANGULAR(상수값) 혹은 "equirectangular"(문자열) 입니다.
 
 ```js
 panoViewer.setImage("/path/to/image/image.jpg", {
-	projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP
+	projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP
 });
 ```
 
@@ -239,11 +239,11 @@ video: [{
 > 브라우저에서 미지원 동영상을 불필요하게 요청하지 않도록 동영상의 마임타입 을 지정하는 것을 권고합니다.
 > 
 
-이미지와 마찬가지로 비디오를 지정하는 메소드도 제공합니다. 메소드의 첫번째 인자는 생성자의 video 속성에서 지정 가능한 형태를 동일하게 지원합니다. 두번째 인자에서는 옵셔널하게 projectionType 을 지정할 수 있으며 기본값은 PanoViewer.ProjectionType.EQUIRECTANGULAR(상수) 혹은 "equirectangular"(문자열) 입니다. 
+이미지와 마찬가지로 비디오를 지정하는 메소드도 제공합니다. 메소드의 첫번째 인자는 생성자의 video 속성에서 지정 가능한 형태를 동일하게 지원합니다. 두번째 인자에서는 옵셔널하게 projectionType 을 지정할 수 있으며 기본값은 PanoViewer.PROJECTION_TYPE.EQUIRECTANGULAR(상수) 혹은 "equirectangular"(문자열) 입니다. 
 
 ```js
 panoViewer.setVideo("/path/to/image/image.jpg", {
-	projectionType: PanoViewer.ProjectionType.VERTICAL_CUBESTRIP
+	projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP
 });
 ```
 
