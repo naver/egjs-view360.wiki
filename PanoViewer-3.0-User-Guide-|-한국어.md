@@ -1,4 +1,4 @@
-# PanoViewer (RC 버전)
+# PanoViewer
 ## 기본 사용법
 
 **사전 지식**
