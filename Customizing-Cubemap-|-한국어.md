@@ -1,13 +1,13 @@
-Equirectangular 와 다르게 Cubemap 은 표준화가 되어 있지 않습니다. 이로인해 각 서비스 별로 제공하는 Cubemap 이미지의 규격이 다른 경우가 많습니다. 특히 6장의 Cubemap 이미지를 한 장의 이미지에 통합하여 사용하는 경우 각 이미지를 어떤 순서로 해석하느냐에 따라 전혀 다른 결과를 나타냅니다.
+Equirectangular 와 다르게 Cubemap 은 표준화가 되어 있지 않습니다. 이로인해 각 서비스 별로 제공하는 Cubemap 이미지의 규격이 다른 경우가 많습니다. 특히 6장의 Cubemap 이미지를 한 장의 이미지에 통합하여 사용하는 경우 각 이미지의 배치 순서에 따른 방향, 회전 각도에 따라 전혀 다른 결과를 나타냅니다.
 
-> 여기서 규격은 이미지의 배치 순서, 이미지 회전, 상하플립 여부, layout 등이 있다.
+> 여기서 규격은 이미지의 배치 순서, 이미지 회전, 상하플립 여부, layout 등이 있습니다.
 
-이미지 순서에 따른 방향을 예를 들어 보겠습니다.
+이미지 순서에 따라 Cube 에서의 서로 다른 방향을 가리키는 예를 살펴보겠습니다.
 > R: Right, L:Left, U: Up, D: Down, F: Front, B: Back 라고 했을때,
 
-가장 유명한 상용 라이브러리인 krPano 의 경우 사용하는 Cubemap 이 배치된 순서에 따라 (기본적으로) **LFRBUD** 방향을 가리킵니다.(https://krpano.com/docu/xml/#image) Facebook 에서 사용된 Cubemap 의 경우 배치된 순서에 따라 **RLUDFB** 방향을 가리킵니다. YouTube 에서는 순서에 따라 **BLFDRU** 라는 방향을 가리키는 EAC(Cubemap 의 변형) 포맷을 사용합니다.
+가장 유명한 상용 라이브러리인 **krPano** 의 경우, Cubemap 이미지 배치 순서에 따라 (기본적으로) `LFRBUD` 방향을 가리킵니다.(https://krpano.com/docu/xml/#image) 반면, Facebook 에서 사용된 Cubemap 의 경우 `RLUDFB` 방향을 가리킵니다. 한편 YouTube 의 EAC(Cubemap 의 변형)는 `BLFDRU` 방향을 가리킵니다.
  
-view360 은 다양한 포맷의 360 컨텐츠를 지원하기 위해 Cubemap 을 커스터마이징할 수 있는 옵션(`cubemapConfig`)을 제공합니다.
+**view360 은 이러한 다양한 포맷의 360 컨텐츠를 지원하기 위해 Cubemap 을 커스터마이징할 수 있는 옵션(`cubemapConfig`)을 제공합니다.**
 
 ## cubemapConfig
 
@@ -55,7 +55,7 @@ var panoViewer = new eg.view360.PanoViewer(target, {
 }
 ```
 
-기본적으로는 배열을 이용해 6개의 타일의 속성을 개별적으로 지정할 수 있습니다.
+배열을 이용해 6개의 타일의 속성을 개별적으로 지정할 수 있습니다.
 적용 순서는 Cubemap 이미지 내의 기본적인 배치 순서를 따릅니다.
 
 ```js
