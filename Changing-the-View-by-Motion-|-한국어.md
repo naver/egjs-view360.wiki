@@ -25,6 +25,8 @@ panoViewer.setGyroMode("yawPitch");
 
 예를 들어 기기를 y 축을 기준으로 왼쪽 방향으로 회전 시키면 뷰어는 왼쪽 방향에 있는 시야를 볼 수 있도록 yaw 값을 회전 방향에 역방향인 오른쪽으로 회전 시킵니다.
 
+![gyro-yawpitch](https://user-images.githubusercontent.com/3255471/43572658-03b2b6d8-967b-11e8-9c1a-34a433f13681.gif)
+
 ## VR 모드
 
 기기의 움직임을 이용해 yaw, pitch 그리고 roll 까지 제어하는 방식입니다.
@@ -41,6 +43,8 @@ panoViewer.setGyroMode("VR");
 ```
 
 `yawPitch` 모드와는 차이는 화면을 가로로 기울였을때 두드러집니다. `yawPitch` 모드는 roll 회전 값을 변경 하지 않기 때문에 화면을 가로로 돌린 경우 보여지는 영상이 기기의 화면 회전을 그대로 따라갑니다. 반면 `VR` 모드는 기기의 화면 회전에 따라 roll 회전하기 때문에 화면을 가로로 돌리더라도 영상은 그대로 유지됩니다.
+
+![gyro-vr](https://user-images.githubusercontent.com/3255471/43572654-018ebf00-967b-11e8-8870-69f6b02924a0.gif)
 
 ## 움직임 무효화
 
