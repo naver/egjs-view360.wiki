@@ -1,7 +1,5 @@
 # 컨텐트 타입 지정하기
 
-> [지원가능한 프로젝션 타입](https://github.com/naver/egjs-view360/wiki/Supported-Projection-Type-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4)
-
 **관련 옵션**
 
 > 1. projectionType
@@ -9,6 +7,8 @@
 > 3. video
 
 ## Cubestip 프로젝션 타입의 이미지 로딩하기
+
+> [지원가능한 프로젝션 타입](https://github.com/naver/egjs-view360/wiki/Supported-Projection-Type-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4)
 
 PanoViewer 는 기본값으로 "equirectangular" 타입의 projectionType 을 사용합니다. "cubestrip" 형태의 Projection Type을 사용하기 위해서는 생성자에 projectionType 속성을 지정합니다.
 
@@ -34,7 +34,7 @@ panoViewer.setImage("/path/to/image/image.jpg", {
 ### 예제 보러 가기
   - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/vertialcubestrip_image.html)
 
-## video URL 을 지정하여 비디오 로딩하기
+## 비디오 로딩하기
 
 생성자 옵션(2번째 파라미터)의 video 속성을 통해 360 video 를 보여줄 수 있습니다. 
 
