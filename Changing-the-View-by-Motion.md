@@ -22,6 +22,9 @@ The gamma of the device is based on the y-axis, which is reflected in `yaw`, and
 
 For example, if you rotate the device to the left relative to the y axis, the Viewer rotates the yaw value to the right, which is the opposite direction of the rotation, so you can see the view in the left direction.
 
+![gyro-yawpitch](https://user-images.githubusercontent.com/3255471/43572658-03b2b6d8-967b-11e8-9c1a-34a433f13681.gif)
+
+
 ## VR Mode
 
 It controls yaw, pitch and `roll` by using motion of device.
@@ -38,7 +41,7 @@ panoViewer.setGyroMode("VR");
 
 The difference from `yawPitch` mode is when the screen is tilted horizontally. The `yawPitch` mode does not change the roll rotation value, so if you rotate the screen horizontally, the image shown will follow the screen rotation of the device. On the other hand, the `VR` mode rotates according to the screen rotation of the device, so the image remains as it is when the screen is rotated horizontally.
 
-
+![gyro-vr](https://user-images.githubusercontent.com/3255471/43572654-018ebf00-967b-11e8-8870-69f6b02924a0.gif)
 
 ## Motion disable Mode
 
