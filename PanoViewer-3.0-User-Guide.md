@@ -183,4 +183,4 @@ const panoViewer = new PanoViewer(
 
 # API Document
 
- - [API Documentation](https://naver.github.io/egjs-view360/release/3.0.0-rc/doc/)
+ - [API Documentation](https://naver.github.io/egjs-view360/release/latest/doc/)
