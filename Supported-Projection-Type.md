@@ -27,8 +27,11 @@ If you have any of the following, you must use CUBEMAP.
 
 **1. If you are using a very large cubemap image**
 
-  - If you use a very large cubemap image for each face that makes up the cube, you can not create a texture that is typically 4096 x 4096 or larger on mobile due to [limit of texture size available in hardware] ().
-  - When considering mobile environment, CUBEMAP is used when it exceeds 4096 x 4096 range.
+  - Texture size is limited. This is typically limited to 4096 x 4096 per texture, especially for mobile environments.
+  - The CUBEMAP type uses canvas to increase its usable size by six times.
+  - If you are using a very large cubemap image, use CUBEMAP.
+    - CUBESTRIP only supports sizes up to 4096 x 4096 for mobile.
+    - If greater than this, use CUBEMAP.
 
 **2. If you're using individual images for a cube**
 
