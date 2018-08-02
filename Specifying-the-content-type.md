@@ -1,7 +1,5 @@
 # Specifying the content type
 
-> [Supported Projection Type](https://github.com/naver/egjs-view360/wiki/Supported-Projection-Type)
-
 **Related Options**
 
 > 1. projectionType
@@ -9,6 +7,8 @@
 > 3. video
 
 ## Loading Cubestip projection type images
+
+> [Supported Projection Type](https://github.com/naver/egjs-view360/wiki/Supported-Projection-Type)
 
 PanoViewer uses a projectionType of the "equirectangular" type by default. To use the "cubestrip" type of projection type, specify the projectionType property in the constructor.
 
@@ -18,7 +18,7 @@ var panoViewer = new PanoViewer(
 	document.getElementById("myPanoViewer"),
 	{
 		image: "/path/to/image/image.jpg",
-		projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP //or "vertical_cubestrip";
+		projectionType: PanoViewer.PROJECTION_TYPE.CUBESTRIP //or "cubestrip";
 	}
 );
 ```
@@ -27,14 +27,14 @@ After initializing panoViewer, you can override the image using the `setImage` m
 
 ```js
 panoViewer.setImage("/path/to/image/image.jpg", {
-	projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP
+	projectionType: PanoViewer.PROJECTION_TYPE.CUBESTRIP
 });
 ```
 
 ### Go to Example
   - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/vertialcubestrip_image.html)
 
-## Loading video by specifying a video URL
+## Loading video
 
 The video property of the constructor option (second parameter) allows you to display 360 videos. 
 
@@ -75,12 +75,12 @@ video: ["/path/to/video/video.mp4", "/path/to/video/video.mkv"]
 
 // 4. Array of {src, type} type
 video: [{
-			src: "/path/to/video/video.mp4"
-			type: "video/mp4"
-		}, {
-			src: "/path/to/video/video.mkv",
-			type: "video/mkv"
-		}]
+	src: "/path/to/video/video.mp4"
+	type: "video/mp4"
+}, {
+	src: "/path/to/video/video.mkv",
+	type: "video/mkv"
+}]
 ```
 
 > It is recommended that you specify the mime type of your video so that it does not unnecessarily request unsupported videos from your browser.
@@ -92,7 +92,7 @@ The first argument of the method supports the same type that can be specified in
 
 ```js
 panoViewer.setVideo("/path/to/image/image.jpg", {
-	projectionType: PanoViewer.PROJECTION_TYPE.VERTICAL_CUBESTRIP
+	projectionType: PanoViewer.PROJECTION_TYPE.CUBESTRIP
 });
 ```
 
