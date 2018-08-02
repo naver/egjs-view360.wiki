@@ -13,7 +13,7 @@ To change the field of view, you first need to understand the terms yaw / pitch 
   - pitch: Upper and lower (in degrees)
   - fov: Viewing angle (in degrees)
 
-Of these, fov is short for field of view. Narrow areas can be seen when fov is narrow, and wide areas can be seen when wide fov is.
+> Of these, fov is short for field of view. Narrow areas can be seen when fov is small, and wide areas can be seen when big fov is.
 
 This concept is also used for zooming because it is so close to zooming.
 
@@ -62,7 +62,7 @@ You can animate moving at a specified angle for a certain period of time.
 panoViewer.lookAt({yaw: 30}, 1000);
 ```
 
-`lookAt ()` can change the angle the same as `setYaw ()`, `setPitch ()`, `setFov ()`. However, `lookAt ()` provides the convenience of setting yaw / pitch / fov at once and specifying the time to move.
+`lookAt ()` can change the angle the same as `setYaw ()`, `setPitch ()`, `setFov ()`. Moreover, `lookAt ()` provides the convenience of setting yaw / pitch / fov at once and specifying the time to move.
 
 ### Go to Example
   - [Change direction](https://naver.github.io/egjs-view360/examples/change_direction.html)
