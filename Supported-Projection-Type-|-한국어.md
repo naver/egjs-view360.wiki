@@ -1,34 +1,81 @@
-## 지원 가능한 카메라 도법
+# 지원 가능한 컨텐츠의 Projection Type
 
-### 카메라 원본 도법 : 정방형 도법
+view360 은 총 세 가지 Type 을 지원합니다.
 
-Equirectangular 라는 이름으로 많이 통용되는 포맷으로 360도 카메라로 촬영 시 가장 일반적으로 얻을 수 있는 포맷입니다.
+```js
+const PROJECTION_TYPE = {
+	EQUIRECTANGULAR: "equirectangular",
+	CUBEMAP: "cubemap",
+	CUBESTRIP: "cubestrip"
+};
+```
+Reference: [PanoViewer.PROJECTION_TYPE](https://naver.github.io/egjs-view360/release/latest/doc/eg.view360.PanoViewer.PROJECTION_TYPE.html)
 
-![](https://i.imgur.com/YDkOm9y.jpeg)
+## 1. EQUIRECTANGUALR
 
-구를 2:1 비율로 직사각형에 펼쳐 놓은 모양입니다.
+[Equirectangular Projection](https://wiki.panotools.org/Projections#Equirectangular_projection) 포맷으로 제작된 컨텐츠를 보여줍니다.
 
-#### 장점
 
-  - 360카메라에서 얻은 이미지를 가공하지 않고 텍스쳐로 사용할 수 있다. 따라서 백엔드의 이미지 프로세싱 없이, 컴포넌트 만으로 360 뷰어를 적용 가능
+## 2. CUBEMAP
 
-#### 단점
+[Cubic Projection](https://wiki.panotools.org/Projections#Cubic_projection) 포맷으로 제작된 컨텐츠를 보여준다는 점에서 CUBESTRIP 과 동일합니다.
 
-  - 극 점 부근이 실제보다 늘어나 있는 이미지 이기때문에, 이미지 용량이 불필요하게 늘어난다.
+> Cubemap 설정과 관련한 자세한 내용은 [Customizing Cubemap](https://github.com/naver/egjs-view360/wiki/Customizing-Cubemap-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4) 를 참고해 주세요.
 
-### 큐브도법
+### 이런 경우에 사용하세요
 
-![](https://i.imgur.com/zNquW2T.png)
+다음에 해당하는 것이 하나라도 있는 경우 CUBEMAP 사용을 해야합니다.
 
-정방형 도법과 다르게 큐브도법은 아주 다양한 구현체들이 존재하며 표준이 없습니다. 
+**1. 매우 큰 cubemap 이미지를 사용하는 경우**
+  - 텍스쳐 크기는 제한 되어있습니다. 특히 모바일 환경의 경우 일반적으로 하나의 텍스쳐 당 4096 x 4096 으로 제한됩니다.
+  - CUBEMAP 타입은 canvas 를 이용해 그 사용 가능한 크기를 6 배로 늘렸습니다.
+  - 매우 큰 cubemap 이미지를 사용하는 경우 CUBEMAP 을 사용합니다.
+    - CUBESTRIP 은 모바일의 경우 4096 x 4096 의 크기 까지만 지원합니다.
+    - 이 보다 더 큰 경우 CUBEMAP 을 사용합니다.
 
-PanoViewer 는 현재 다음과 같은 형태의 CubeStrip(스크린샷 우측) 도법을 지원합니다.
-![](https://i.imgur.com/ebn2kLB.png)
-  - 특이사항은 좌우가 바뀌어서 변환되었다는 점을 유의합니다.
+**2. 육면체를 위한 개별 이미지를 사용하는 경우**
 
-#### 장점
-  - 불필요하게 낮은 밀도로 늘여놓은 부분은 없앴기 때문에(우 -> 좌) 같은 용량에서 더 고해상도 이미지를 제공할 수 있다.
+  - 육면체를 구성하는 6장의 이미지가 각각 개별 파일인 경우 CUBEMAP 을 사용합니다.
 
-#### 단점
-  - 큐브도법으로 이미지 변환을 해줘야한다.
-  - 표준이 없다.
+```js
+{
+	projectionType: "cubemap",
+	image: [ 
+		'../static_assets/sample_right.jpg', 
+		'../static_assets/sample_left.jpg',
+		'../static_assets/sample_top.jpg', 
+		'../static_assets/sample_bottom.jpg', 
+		'../static_assets/sample_back.jpg',
+		'../static_assets/sample_front.jpg' 
+	]
+}
+
+```
+
+**3. 3x2 레이아웃이 아닌 경우**
+
+  - 한 장의 육면체를 구성하는 6개의 이미지를 배치하기 위해 다음과 같은 레이아웃을 사용한 경우 CUBEMAP 을 사용합니다.
+    - 1x6, 2x3, 3x2, 6x1  
+
+![image](https://user-images.githubusercontent.com/3255471/43570251-d21a8066-9674-11e8-9f40-a00c6e44530f.png)
+
+## 3. CUBESTRIP
+
+[Cubic Projection](https://wiki.panotools.org/Projections#Cubic_projection) 포맷으로 제작된 컨텐츠를 보여준다는 점에서 CUBEMAP 과 동일합니다.
+
+> Cubemap 설정과 관련한 자세한 내용은 [Customizing Cubemap](https://github.com/naver/egjs-view360/wiki/Customizing-Cubemap-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4) 를 참고해 주세요.
+
+### 이런 경우에 사용하세요
+
+**1. 좀더 빠른 렌더링이 필요한 경우(예: 비디오를 재생하는 경우)**
+  - CUBESTRIP 은 CANVAS 를 거치지 않고 렌더링하기 때문에 CUBEMAP 타입보다 더 빠른 성능을 보여줍니다.
+
+![](https://user-images.githubusercontent.com/3255471/43388184-6acd80d2-9423-11e8-8831-26319d75cfd4.png)
+
+**2. YouTube EAC 포맷을 사용하는 경우**
+  - [EAC 포맷](https://blog.google/products/google-ar-vr/bringing-pixels-front-and-center-vr-video/)은 기존 Cubic Projection 을 개선한 좀더 효율적인 포맷입니다.
+
+![](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/SaturationComparison.max-1000x1000.png)
+  - Reference: https://blog.google/products/google-ar-vr/bringing-pixels-front-and-center-vr-video/
+  - 그러나 변형된 형태이기 때문에 기존 CUBEMAP 과 동일한 형태로 처리하는 경우 왜곡이 발생합니다.
+  - EAC 포맷을 사용하는 경우 CUBESTRIP 을 사용합니다.
