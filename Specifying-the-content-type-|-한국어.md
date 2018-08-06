@@ -32,7 +32,7 @@ panoViewer.setImage("/path/to/image/image.jpg", {
 ```
 
 ### 예제 보러 가기
-  - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/vertialcubestrip_image.html)
+  - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/verticalcubestrip_image.html)
 
 ## 비디오 로딩하기
 
