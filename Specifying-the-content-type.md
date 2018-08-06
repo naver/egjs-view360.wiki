@@ -32,7 +32,7 @@ panoViewer.setImage("/path/to/image/image.jpg", {
 ```
 
 ### Go to Example
-  - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/vertialcubestrip_image.html)
+  - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/verticalcubestrip_image.html)
 
 ## Loading video
 
