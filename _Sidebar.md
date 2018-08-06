@@ -1,7 +1,7 @@
 
-### Guide
+## Guide
 
-`PanoViewer`
+### `PanoViewer`
 #### Getting Started
   - [[PanoViewer 3.0 User Guide]] ([한국어](https://github.com/naver/egjs-view360/wiki/PanoViewer-3.0-User-Guide-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
 
@@ -17,8 +17,9 @@
   - [[Handling Events]] ([한국어](https://github.com/naver/egjs-view360/wiki/Handling-events%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4))
   - [[Handling errors]] ([한국어](https://github.com/naver/egjs-view360/wiki/Handling-errors%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4))
 
-`SpinViewer`
-  - Under Construction
+### `SpinViewer`
+#### Getting Started
+  - [[SpinViewer 3 User Guide]] ([한국어](https://github.com/naver/egjs-view360/wiki/SpinViewer-3-User-Guide-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
 
 ### Change Notes
 
