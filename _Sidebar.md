@@ -21,12 +21,14 @@
 #### Getting Started
   - [[SpinViewer 3 User Guide]] ([한국어](https://github.com/naver/egjs-view360/wiki/SpinViewer-3-User-Guide-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
 
-### Change Notes
+### `Common`
+
+#### Change Notes
 
   - [[3.0.0 Change Notes]] ([한국어](https://github.com/naver/egjs-view360/wiki/3.0.0-Change-Notes-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
   - [3.1.0 Change Notes](https://github.com/naver/egjs-view360/releases/tag/3.1.0)([한국어](https://github.com/naver/egjs-view360/wiki/3.1.0-Change-Notes-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
 
-### Trouble Shooting
+#### Trouble Shooting
   - [[Browser Coverage and Exception Handling]] ([한국어](https://github.com/naver/egjs-view360/wiki/Browser-Coverage-and-Exception-Handling-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
 
 
