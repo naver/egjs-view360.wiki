@@ -20,6 +20,7 @@
 ### `SpinViewer`
 #### Getting Started
   - [[SpinViewer 3 User Guide]] ([한국어](https://github.com/naver/egjs-view360/wiki/SpinViewer-3-User-Guide-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
+  - [[What is the image format SpinViewer can use?]] ([한국어](https://github.com/naver/egjs-view360/wiki/What-is-the-image-format-SpinViewer-can-use%3F-%7C-%ED%95%9C%EA%B5%AD%EC%96%B4))
 
 ### `Common`
 
