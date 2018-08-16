@@ -1,4 +1,4 @@
-SpinViewer uses [Sprite] (https://en.wikipedia.org/wiki/Sprite_ (computer_graphics)) which combines multiple images into one image.
+SpinViewer uses [Sprite](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)) which combines multiple images into one image.
 
 ## 1. Examples
 
