@@ -14,7 +14,7 @@ panoViewer.on("ready", function() {
 ```
 
 ### Go to Example
-  - [Loading indicater](https://naver.github.io/egjs-view360/examples/loading_indicater.html)
+  - [Loading indicator](https://naver.github.io/egjs-view360/examples/panoviewer/etc/loading_indicator.html)
 
 ## 2. Identify the direction of the current direction update (using the viewChange event)
 
@@ -31,7 +31,7 @@ viwer.on({
 ```
 
 ### Go to Example
-  - [Compass](https://naver.github.io/egjs-view360/examples/compass.html)
+  - [Synchronize](https://naver.github.io/egjs-view360/examples/panoviewer/etc/synchronize.html)
 
 ## 3. Determine when animation stops moving (using the animationEnd event)
 
@@ -54,4 +54,4 @@ panoViewer.updateViewportDimensions({width: 300, height: 200});
 ```
 
 ### Go to Example
-  - [Responsive](https://naver.github.io/egjs-view360/examples/responsive.html)
+  - [Responsive](https://naver.github.io/egjs-view360/examples/panoviewer/etc/responsive.html)

@@ -10,7 +10,7 @@ It is a component that displays each image sequentially according to the directi
 
 ## Example
 
-[SpinViewer Example](https://naver.github.io/egjs-view360/assets/html/spinviewer_basic_example.html)
+[SpinViewer Example](https://naver.github.io/egjs-view360/examples/spinviewer/spinviewer_basic_example.html)
 
 ## Coverage
 

@@ -11,7 +11,7 @@
 
 ## 예제 링크
 
-[SpinViewer 예제](https://naver.github.io/egjs-view360/assets/html/spinviewer_basic_example.html)
+[SpinViewer 예제](https://naver.github.io/egjs-view360/examples/spinviewer/spinviewer_basic_example.html)
 
 ## 브라우저 지원 범위
 

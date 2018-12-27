@@ -55,7 +55,7 @@ var panoViewer = new PanoViewer(container, {
 ```
 
 ### 예제 보러 가기
-  - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_image.html)
+  - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/panoviewer/projection-type/equirectangular_image.html)
 
 ## 2. 비디오 로딩하기
 
@@ -106,7 +106,7 @@ const panoViewer = new PanoViewer(container, {
 ```
 
 ### 예제 보러 가기
-  - [360 Video (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_video.html)
+  - [360 Video (equirectangular)](https://naver.github.io/egjs-view360/examples/panoviewer/projection-type/equirectangular_video.html)
 
 
 

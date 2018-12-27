@@ -32,7 +32,7 @@ panoViewer.setImage("/path/to/image/image.jpg", {
 ```
 
 ### 예제 보러 가기
-  - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/verticalcubestrip_image.html)
+  - [360 Image (vertical cubestrip)](https://naver.github.io/egjs-view360/examples/panoviewer/projection-type/verticalcubestrip_image.html)
 
 ## 비디오 로딩하기
 
@@ -95,7 +95,7 @@ panoViewer.setVideo("/path/to/video/video.mp4", {
 ```
 
 ### 예제 보러가기
-  - [360 Video with resource url](https://naver.github.io/egjs-view360/examples/equirectangular_video_url.html)
+  - [360 Video with resource url](https://naver.github.io/egjs-view360/examples/panoviewer/projection-type/equirectangular_video_url.html)
 
 ## 비디오 객체 얻어오기
 

@@ -49,7 +49,7 @@ panoViewer.setFov(45);
 ```
 
 ### 예제 보러가기
-  - [Setting the initial view](https://naver.github.io/egjs-view360/examples/setting_initial_view.html)
+  - [Setting the initial view](https://naver.github.io/egjs-view360/examples/panoviewer/controls/setting_initial_view.html)
 
 
 ## 애니메이션으로 시야 변경하기
@@ -64,7 +64,7 @@ panoViewer.lookAt({yaw: 30}, 1000);
 `lookAt()` 은 `setYaw()`, `setPitch()`, `setFov()` 와 동일하게 각도를 변경할 수 있습니다. 더불어 `lookAt()`은 yaw/pitch/fov 를 한번에 설정하고, 움직일(애니메이션) 시간을 지정할 수 있는 편의성을 제공합니다.
 
 ### 예제 보러가기
-  - [Change direction](https://naver.github.io/egjs-view360/examples/change_direction.html)
+  - [Change direction](https://naver.github.io/egjs-view360/examples/panoviewer/controls/change_direction.html)
 
 ## 시야/움직임 각도 제한하기
 
@@ -91,4 +91,4 @@ var panoViewer = new PanoViewer(
 ```
 
 ### 예제 보러가기
-  - [Constraint angle for partial panorama ](https://naver.github.io/egjs-view360/examples/partial_panorama.html)
+  - [Constraint angle for partial panorama ](https://naver.github.io/egjs-view360/examples/panoviewer/etc/partial_panorama.html)

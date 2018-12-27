@@ -51,7 +51,7 @@ panoViewer.setFov(45);
 ```
 
 ### Go to Example
-  - [Setting the initial view](https://naver.github.io/egjs-view360/examples/setting_initial_view.html)
+  - [Setting the initial view](https://naver.github.io/egjs-view360/examples/panoviewer/controls/setting_initial_view.html)
 
 ## Changing your view with animation
 
@@ -65,7 +65,7 @@ panoViewer.lookAt({yaw: 30}, 1000);
 `lookAt ()` can change the angle the same as `setYaw ()`, `setPitch ()`, `setFov ()`. Moreover, `lookAt ()` provides the convenience of setting yaw / pitch / fov at once and specifying the time to move.
 
 ### Go to Example
-  - [Change direction](https://naver.github.io/egjs-view360/examples/change_direction.html)
+  - [Change direction](https://naver.github.io/egjs-view360/examples/panoviewer/controls/change_direction.html)
 
 ## Restricting movement
 
@@ -90,4 +90,4 @@ var panoViewer = new PanoViewer(container, {
 ```
 
 ### Go to Example
-  - [Constraint angle for partial panorama ](https://naver.github.io/egjs-view360/examples/partial_panorama.html)
+  - [Constraint angle for partial panorama ](https://naver.github.io/egjs-view360/examples/panoviewer/etc/partial_panorama.html)

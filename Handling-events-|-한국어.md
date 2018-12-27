@@ -16,7 +16,7 @@ panoViewer.on("ready", function() {
 ```
 
 ### 예제 보러가기
-  - [Loading indicater](https://naver.github.io/egjs-view360/examples/loading_indicater.html)
+  - [Loading indicator](https://naver.github.io/egjs-view360/examples/panoviewer/etc/loading_indicator.html)
 
 ## 2. 현재 보고 있는 방향 갱신 시점 파악하기 (viewChange 이벤트 이용)
 
@@ -33,7 +33,7 @@ viwer.on({
 ```
 
 ### 예제 보러가기
-  - [Compass](https://naver.github.io/egjs-view360/examples/compass.html)
+  - [Synchronize](https://naver.github.io/egjs-view360/examples/panoviewer/etc/synchronize.html)
 
 ## 3. 애니메이션 움직임이 멈춘 시점 파악하기 (animationEnd 이벤트 이용)
 
@@ -56,4 +56,4 @@ panoViewer.updateViewportDimensions();
 ```
 
 ### 예제 보러가기
-  - [Responsive](https://naver.github.io/egjs-view360/examples/responsive.html)
+  - [Responsive](https://naver.github.io/egjs-view360/examples/panoviewer/etc/responsive.html)

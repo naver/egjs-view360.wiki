@@ -56,7 +56,7 @@ var panoViewer = new PanoViewer(container, {
 ```
 
 ### Go to Example
-   - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_image.html)
+   - [360 Image (equirectangular)](https://naver.github.io/egjs-view360/examples/panoviewer/projection-type/equirectangular_image.html)
 
 ## 2. Loading a 360-degree video
 
@@ -107,7 +107,7 @@ const panoViewer = new PanoViewer(container, {
 ```
 
 ### Go to Example
-   - [360 Video (equirectangular)](https://naver.github.io/egjs-view360/examples/equirectangular_video.html)
+   - [360 Video (equirectangular)](https://naver.github.io/egjs-view360/examples/panoviewer/projection-type/equirectangular_video.html)
 
 # Usage in es5 & es6 environment
 
