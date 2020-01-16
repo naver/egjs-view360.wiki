@@ -1,4 +1,7 @@
 # 센서 관련 주의사항
+## 공통
+- **https** 프로토콜을 이용해서 페이지가 제공되어야 디바이스 모션을 사용할 수 있습니다.
+
 ## iOS Permission 관련 문제
 - 디바이스의 자이로모션은 iOS 12.2부터 기본적으로 비활성화되어있으며, iOS13 이후부터만 스크립트를 통해 활성화될 수 있습니다.
 ### iOS(<13)
@@ -8,18 +11,23 @@
 - PanoViewer의 `enableSensor()` 메소드를 통해 디바이스모션을 활성화할 수 있습니다.
 - ⚠️ 주의하실 점은, 해당 메소드는 사용자의 인터랙션에 의해서만 호출되어야 합니다.
 - iOS 13+인지 판정될 경우, 버튼을 포함한 Modal을 화면에 표시한 이후 버튼의 onclick callback을 통해 `enableSensor`를 호출하시는 것을 권장드립니다.
-> [A-Frame](https://aframe.io/)의 예시
-![]()
+
+#### [A-Frame](https://aframe.io/)의 예시
+![Aframe](https://i.imgur.com/STelg4S.png)
+> iOS 13+에서 페이지 로드시 디바이스 모션 활성화를 위한 Modal이 팝업된 모습
 
 - iOS 13+인지 여부는 다음과 같이 판정하실 수 있습니다.
 ```js
 var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function";
 ```
 
+#### 사용자가 DeviceMotion 팝업 취소시
+- 사용자가 "동작 및 방향" 권한을 취소했을 경우, 이후 `requestPermission`이 추가적인 팝업을 생성하지 않고 항상 "denied"를 리턴합니다.
+- "동작 및 방향"에 대한 권한 요청을 다시 하기 위해선, iOS에서 브라우저 프로세스를 완전히 종료한 이후에 다시 
+
 #### TODO
 + 취소되었을 경우 관련 설명
-+ Modal 설정 관련 설명
-+ iOS 12관련 설명 추가
++ iOS 12관련 설명(이미지) 추가
 
 # VR 관련 주의사항
 ## iOS 관련 주의사항
