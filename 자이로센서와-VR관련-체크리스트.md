@@ -12,3 +12,18 @@
 + 취소되었을 경우 관련 설명
 + Modal 설정 관련 설명
 + iOS 12관련 설명 추가
+
+# VR 관련 주의사항
+## iOS 관련 주의사항
+모바일 iOS의 경우 브라우저와 무관하게 [Fullscreen API](https://developer.mozilla.org/ko/docs/Web/Guide/DOM/Using_full_screen_mode)를 지원하지 않습니다.
+이와 관련해서 가장 큰 문제는 주소창이 가려지지 않는 것으로, 이 때문에 iOS에서는 원만하게 VR 콘텐츠를 감상하는 것이 어렵습니다.
+동일한 서비스를 제공하는 네이티브 앱이 존재할 경우 이로 연결하거나, PWA를 시도해볼 수 있습니다.
+
+## WebXR API & WebVR API
+- View360의 경우 WebVR API 1.1 및 WebXR API의 스펙을 둘 다 지원합니다.
+- VR에서 핵심적으로 사용되는 `enterVR`함수의 경우 WebXR API를 WebVR API보다 우선합니다. 즉, Oculus browser와 같이 네이티브 WebVR API가 존재하는 브라우저에서 WebXR 폴리필을 추가할 경우 WebVR API를 사용할 수 없게 되어 문제가 발생할 수 있습니다. 때문에, WebXR 폴리필을 사용하기 전에, WebVR API가 존재하는지 테스트해보는 것이 좋습니다.
+```js
+if (typeof navigator.getVRDisplays === "function") {
+  new WebXRPolyfill();
+}
+```
