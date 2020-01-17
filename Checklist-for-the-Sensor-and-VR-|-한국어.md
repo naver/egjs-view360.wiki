@@ -21,9 +21,22 @@
 var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function";
 ```
 
-#### 사용자가 DeviceMotion 팝업 취소시
-- 사용자가 "동작 및 방향" 권한을 취소했을 경우, 이후 `requestPermission`이 추가적인 팝업을 생성하지 않고 항상 "denied"를 리턴합니다.
-- "동작 및 방향"에 대한 권한 요청을 다시 하기 위해선, iOS에서 브라우저 프로세스를 완전히 종료한 이후에 다시 
+## 사용자가 "동작 및 방향" 권한 취소시
+- 사용자가 "동작 및 방향" 권한을 취소했을 경우, 이후 `requestPermission`이 추가적인 팝업을 생성하지 않고 항상 "denied"를 리턴하기 때문에, 자이로센서가 해당 페이지 내에서 활성화될 수 없는 문제가 있습니다.
+- "동작 및 방향"에 대한 권한 요청을 다시 하기 위해선, 사용자가 iOS에서 브라우저 프로세스를 완전히 종료한 이후에 다시 브라우저를 켜 같은 페이지에 접속해야만 합니다.
+- View360에서는 이러한 케이스에 대해 조금이나마 더 쉽게 대처할 수 있도록 하기 위해, 해당 케이스에서 `DEVICE_MOTION_DENIED` 타입의 에러를 
+ 트리거합니다. 해당 에러를 수신했을 경우, Modal을 띄우거나 하는 방식으로 대처하실 수 있습니다. [API 문서](https://naver.github.io/egjs-view360/release/latest/doc/eg.view360.PanoViewer.ERROR_TYPE.html)를 참조해주세요.
+```js
+panoViewer.on("error", function(e) {
+  if (e.type === eg.PanoViewer.ERROR_TYPE.DEVICE_MOTION_DENIED) {
+    alert("자이로센서를 활성화시키기 위해서는 브라우저를 완전히 종료한 이후 다시 접속해주세요.");
+  }
+});
+```
+
+#### iPad OS 13.3 Safari에서 알려진 이슈
+- iPad OS 13.3 Safari에서 발생한 알려진 이슈로, Safari를 완전히 종료한 이후 landscape orientation인 상태에서로 Safari 브라우저를 켰을 때 orientation을 제대로 계산하지 못해 올바르지 않은 방향을 보는 경우가 있습니다.
+- 이는 Safari 브라우저의 버그로, 사용자가 페이지를 새로고침하거나 VR 모드 진입(fullscreen)이후 해제하면 제대로 orientation이 계산되어 정상화됩니다.
 
 #### TODO
 + 취소되었을 경우 관련 설명
