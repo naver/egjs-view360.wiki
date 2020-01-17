@@ -44,7 +44,7 @@ var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPer
 - View360의 경우 WebVR API 1.1 및 WebXR API의 스펙을 둘 다 지원합니다.
 - VR에서 핵심적으로 사용되는 `enterVR`함수의 경우 WebXR API를 WebVR API보다 우선합니다. 즉, Oculus browser와 같이 네이티브 WebVR API가 존재하는 브라우저에서 WebXR 폴리필을 추가할 경우 WebVR API를 사용할 수 없게 되어 문제가 발생할 수 있습니다. 때문에, WebXR 폴리필을 사용하기 전에, WebVR API가 존재하는지 테스트해보는 것이 좋습니다.
 ```js
-if (typeof navigator.getVRDisplays === "function") {
+if (typeof navigator.getVRDisplays !== "function") {
   new WebXRPolyfill();
 }
 ```
