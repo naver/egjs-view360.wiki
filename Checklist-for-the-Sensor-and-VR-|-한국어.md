@@ -4,7 +4,7 @@
 
 ## iOS Permission 관련 문제
 - 디바이스의 자이로모션은 iOS 12.2부터 기본적으로 비활성화되어있으며, iOS13 이후부터만 스크립트를 통해 활성화될 수 있습니다.
-### iOS(<13)
+### iOS(12.2~13)
 - 사용자에게 설정 -> Safari -> Motion & Orientation Access를 활성화하도록 가이드합니다.
 
 ### iOS(13+)
@@ -37,10 +37,6 @@ panoViewer.on("error", function(e) {
 #### iPad OS 13.3 Safari에서 알려진 이슈
 - iPad OS 13.3 Safari에서 발생한 알려진 이슈로, Safari를 완전히 종료한 이후 landscape orientation인 상태에서로 Safari 브라우저를 켰을 때 orientation을 제대로 계산하지 못해 올바르지 않은 방향을 보는 경우가 있습니다.
 - 이는 Safari 브라우저의 버그로, 사용자가 페이지를 새로고침하거나 VR 모드 진입(fullscreen)이후 해제하면 제대로 orientation이 계산되어 정상화됩니다.
-
-#### TODO
-+ 취소되었을 경우 관련 설명
-+ iOS 12관련 설명(이미지) 추가
 
 # VR 관련 주의사항
 ## iOS 관련 주의사항
