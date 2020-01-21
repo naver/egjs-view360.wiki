@@ -5,7 +5,7 @@
 ## iOS Permission 관련 문제
 - 디바이스의 자이로모션은 iOS 12.2부터 기본적으로 비활성화되어있으며, iOS13 이후부터만 스크립트를 통해 활성화될 수 있습니다.
 ### iOS(12.2~13)
-- 사용자에게 설정 -> Safari -> Motion & Orientation Access를 활성화하도록 가이드합니다.
+- 사용자에게 설정 -> Safari -> 동작 및 방향 권한을 활성화하도록 가이드합니다.
 
 ### iOS(13+)
 - PanoViewer의 `enableSensor()` 메소드를 통해 디바이스모션을 활성화할 수 있습니다.
@@ -51,7 +51,7 @@ panoViewer.on("error", function(e) {
 
 ## WebXR API & WebVR API
 - View360의 경우 WebVR API 1.1 및 WebXR API의 스펙을 둘 다 지원합니다.
-- VR에서 핵심적으로 사용되는 `enterVR`함수의 경우 WebXR API를 WebVR API보다 우선합니다. 즉, Oculus browser와 같이 네이티브 WebVR API가 존재하는 브라우저에서 WebXR 폴리필을 추가할 경우 WebVR API를 사용할 수 없게 되어 문제가 발생할 수 있습니다. 때문에, WebXR 폴리필을 사용하기 전에, WebVR API가 존재하는지 테스트해보는 것이 좋습니다.
+- View360은 WebXR API를 WebVR API보다 우선합니다. 즉, Oculus browser와 같이 네이티브 WebVR API가 존재하는 브라우저에서 WebXR 폴리필을 추가할 경우 WebVR API를 사용할 수 없게 되어 문제가 발생할 수 있습니다. 때문에, WebXR 폴리필을 사용하기 전에, WebVR API가 존재하는지 테스트해보는 것이 좋습니다.
 ```js
 if (typeof navigator.getVRDisplays !== "function") {
   new WebXRPolyfill();
