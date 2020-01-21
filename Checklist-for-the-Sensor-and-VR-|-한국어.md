@@ -72,3 +72,4 @@ if (typeof navigator.getVRDisplays !== "function") {
 
 - [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill) 사용시 iPad13+에서 "모바일 웹 사이트 요청"시에만 VR모드에 진입 가능합니다.
 - [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill) 사용시 iPad13+에서 `allowCardboardOnDesktop: true` 옵션을 활성화하고, "데스크탑 웹 사이트 요청"시에만 VR모드에 진입 가능합니다.
+- 기기를 하늘을 향하게 하거나, 바닥을 향한 상태에서 VR모드에 진입할 경우 초기에 향하는 방향이 잘못될 수 있습니다.
