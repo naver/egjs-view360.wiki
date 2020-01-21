@@ -34,8 +34,8 @@ panoViewer.on("error", function(e) {
 });
 ```
 
-#### iPad OS 13.3 Safari에서 알려진 이슈
-- iPad OS 13.3 Safari에서 발생한 알려진 이슈로, Safari를 완전히 종료한 이후 landscape orientation인 상태에서로 Safari 브라우저를 켰을 때 orientation을 제대로 계산하지 못해 올바르지 않은 방향을 보는 경우가 있습니다.
+#### iPad OS 13.3 Safari에서 확인된 이슈
+- iPad OS 13.3 Safari에서 발생한 이슈로, Safari를 완전히 종료한 이후 landscape orientation인 상태에서로 Safari 브라우저를 켰을 때 orientation을 제대로 계산하지 못해 올바르지 않은 방향을 보는 경우가 있습니다.
 - 이는 Safari 브라우저의 버그로, 사용자가 페이지를 새로고침하거나 VR 모드 진입(fullscreen)이후 해제하면 제대로 orientation이 계산되어 정상화됩니다.
 
 # VR 관련 주의사항
