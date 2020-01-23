@@ -1,3 +1,6 @@
+# 데모
+https://codesandbox.io/s/view360-vr-demo-fiqxh
+
 # 센서 관련 주의사항
 ## 공통
 - **https** 프로토콜을 이용해서 페이지가 제공되어야 디바이스 모션을 사용할 수 있습니다.
@@ -6,6 +9,42 @@
 - 디바이스의 자이로모션은 iOS 12.2부터 기본적으로 비활성화되어있으며, iOS13 이후부터만 스크립트를 통해 활성화될 수 있습니다.
 ### iOS(12.2~13)
 - 사용자에게 설정 -> Safari -> 동작 및 방향 권한을 활성화하도록 가이드합니다.
+```js
+const iOSVersion = (() => {
+  if (/iP(hone|od|ad)/.test(navigator.platform)) {
+    var v = navigator.appVersion.match(/OS (\d+)_(\d+)_?(\d+)?/);
+    return [parseInt(v[1], 10), parseInt(v[2], 10), parseInt(v[3] || 0, 10)];
+  }
+})();
+
+// For iOS 12.2 ~ 13
+if (iOSVersion && iOSVersion[0] === 12 && iOSVersion[1] >= 2) {
+  PanoViewer.isGyroSensorAvailable(available => {
+    if (!available) {
+      // Sweet Alert 2를 사용하고 있습니다.
+      Swal.fire({
+        title: "Please enable the Motion Sensor! (iOS12.2~13)",
+        icon: "warning",
+        text: "This website requires a permission for your device sensor.",
+        html: `
+        <div style="text-align: left;">
+          <div>
+            1. Open <img src="https://developer.apple.com/design/human-interface-guidelines/ios/images/icons/app_icons/Settings_2x.png" width="20" /> <b>Settings</b>
+          </div>
+          <div>
+            2. Select <img src="https://km.support.apple.com/resources/sites/APPLE/content/live/IMAGES/0/IM26/en_US/safari-240.png" width="20" /> <b>Safari</b>
+          </div>
+          <div>
+            3. Enable <b>Motion & Orientation Access</b>
+          </div>
+          <div>4. Reload the page</div>
+        </div>
+        `
+      });
+    }
+  });
+}
+```
 
 ### iOS(13+)
 - PanoViewer의 `enableSensor()` 메소드를 통해 디바이스모션을 활성화할 수 있습니다.
