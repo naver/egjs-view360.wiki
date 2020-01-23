@@ -7,8 +7,12 @@ https://codesandbox.io/s/view360-vr-demo-fiqxh
 
 ## iOS Permission 관련 문제
 - 디바이스의 자이로모션은 iOS 12.2부터 기본적으로 비활성화되어있으며, iOS13 이후부터만 스크립트를 통해 활성화될 수 있습니다.
+
 ### iOS(12.2~13)
 - 사용자에게 설정 -> Safari -> 동작 및 방향 권한을 활성화하도록 가이드합니다.
+
+<img width="200" alt="iOS12.2" src="https://i.imgur.com/0HIlqo5.png" />
+
 ```js
 const iOSVersion = (() => {
   if (/iP(hone|od|ad)/.test(navigator.platform)) {
