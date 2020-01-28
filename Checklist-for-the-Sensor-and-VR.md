@@ -86,9 +86,13 @@ setTimeout(function() {
 - And as that popup is in asynchronous context, `enterVR()` will fail, which means users have to press enter VR button again.
 
 ### After entering VR
+#### Fullscreen
 - iOS Safari doesn't support [Fullscreen API](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API) regardless of browser.
 - As fullscreen API is required feature to render VR, it's almost impossible in iOS to render VR contents properly.
 - So, you can try to connect the native iOS app with the same service if you have any, or you can try PWA.
+
+#### Polyfill related
+- There's an issue that WebVR / WebXR polyfill's back button of Cardboard UI doesn't work on iOS.
 
 ## WebXR API & WebVR API
 - View360 supports both WebVR API 1.1 and WebXR API.
