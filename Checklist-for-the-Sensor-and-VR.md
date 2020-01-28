@@ -70,7 +70,7 @@ var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPer
 #### Issue on iPad OS 13.3
 - One issue that reported on iPad OS 13.3, is that if the user terminates browser process and reopens the page again, the `screen.orientation` value returns the wrong value so gyro value 
 - To remedy this, entering fullscreen then immediately exiting works, or calling methods that block UI thread also works.
-- So, the following code or putting an alert() or prompt()
+- So, the following code or putting an alert() or prompt() can work with a slight visual defect.
 
 # VR 관련 주의사항
 ## iOS 관련 주의사항
