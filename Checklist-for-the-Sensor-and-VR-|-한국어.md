@@ -85,9 +85,14 @@ setTimeout(function() {
 - Permission을 체크하는 과정이 비동기로 일어나기 때문에, 그 경우 VR 진입은 실패하게 됩니다. 즉, 사용자는 VR 진입 버튼을 두 번 눌러야 합니다. 때문에, iOS의 경우 가급적 사용자가 VR 진입 버튼을 누르기 이전에 미리 "동작 및 방향"에 대한 권한을 미리 얻어놓는 것이 좋습니다.
 
 ### VR 진입 후의 주의사항
+#### iOS Fullscreen
 - 모바일 iOS의 경우 브라우저와 무관하게 [Fullscreen API](https://developer.mozilla.org/ko/docs/Web/Guide/DOM/Using_full_screen_mode)를 지원하지 않습니다.
 - 때문에 주소창에 의해 콘텐츠의 일부가 가려질 수 있으며, 이 때문에 iOS에서는 원만하게 VR 콘텐츠를 감상하는 것이 어렵습니다.
 - 동일한 서비스를 제공하는 네이티브 앱이 존재할 경우 이로 연결하거나, PWA를 시도해볼 수 있습니다.
+
+#### 폴리필 관련
+- WebVR / WebXR Polyfill의 카드보드 UI에서, 뒤로가기 버튼이 iOS에서 눌리지 않는 이슈가 있습니다.
+- 별도로 레이어를 띄우고 콜백을 통해 `exitVR()`를 호출하시는걸 추천드립니다.
 
 ## WebXR API & WebVR API
 - View360의 경우 WebVR API 1.1 및 WebXR API의 스펙을 둘 다 지원합니다.
