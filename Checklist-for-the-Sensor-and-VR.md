@@ -1,17 +1,15 @@
-# Translating In Progress...
-
-# 데모
+# Demo
 https://codesandbox.io/s/view360-vr-demo-fiqxh
 
-# 센서 관련 주의사항
-## 공통
-- **https** 프로토콜을 이용해서 페이지가 제공되어야 디바이스 모션을 사용할 수 있습니다.
+# Checklist for the gyro sensor
+## Common
+- You should use **https** protocol to serve a page to enable device motion.
 
-## iOS Permission 관련 문제
-- 디바이스의 자이로모션은 iOS 12.2부터 기본적으로 비활성화되어있으며, iOS13 이후부터만 스크립트를 통해 활성화될 수 있습니다.
+## iOS Permission
+- From iOS 12.2, device motion is disabled by default and can be enabled programmatically only after iOS13+
 
 ### iOS(12.2~13)
-- 사용자에게 설정 -> Safari -> 동작 및 방향 권한을 활성화하도록 가이드합니다.
+- You should guide user to enable device motion like the below picture.
 
 <img width="200" alt="iOS12.2" src="https://i.imgur.com/0HIlqo5.png" />
 
@@ -27,7 +25,7 @@ const iOSVersion = (() => {
 if (iOSVersion && iOSVersion[0] === 12 && iOSVersion[1] >= 2) {
   PanoViewer.isGyroSensorAvailable(available => {
     if (!available) {
-      // Sweet Alert 2를 사용하고 있습니다.
+      // I'm using Sweet Alert 2 here.
       Swal.fire({
         title: "Please enable the Motion Sensor! (iOS12.2~13)",
         icon: "warning",
@@ -53,35 +51,26 @@ if (iOSVersion && iOSVersion[0] === 12 && iOSVersion[1] >= 2) {
 ```
 
 ### iOS(13+)
-- PanoViewer의 `enableSensor()` 메소드를 통해 디바이스모션을 활성화할 수 있습니다.
-- ⚠️ 주의하실 점은, 해당 메소드는 사용자의 인터랙션에 의해서만 호출되어야 합니다.
-- iOS 13+인지 판정될 경우, 버튼을 포함한 Modal을 화면에 표시한 이후 버튼의 onclick callback을 통해 `enableSensor`를 호출하시는 것을 권장드립니다.
+- You can query user to enable device motion by calling `enableSensor()` method of PanoViewer instance.
+  - ⚠️ Caution: That method must be called by user interaction.
+- On iOS 13+, we recommend you to put a modal on a screen to ask user to enable deivce motion or not, then use button callback to query motion sensor.
+- See [Demo](https://codesandbox.io/s/view360-vr-demo-fiqxh) for detailed implementation. (Enter page with iOS13+ device)
 
-#### [A-Frame](https://aframe.io/)의 예시
-![Aframe](https://i.imgur.com/STelg4S.png)
-> iOS 13+에서 페이지 로드시 디바이스 모션 활성화를 위한 Modal이 팝업된 모습
+![iOS13 Modal Example](https://i.imgur.com/FTlaeTd.png)
 
-- iOS 13+인지 여부는 다음과 같이 판정하실 수 있습니다.
+- You can check whether iOS 13+ or not like below.
 ```js
 var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function";
 ```
 
-## 사용자가 "동작 및 방향" 권한 취소시
-- 사용자가 "동작 및 방향" 권한을 취소했을 경우, 이후 `requestPermission`이 추가적인 팝업을 생성하지 않고 항상 "denied"를 리턴하기 때문에, 자이로센서가 해당 페이지 내에서 활성화될 수 없는 문제가 있습니다.
-- "동작 및 방향"에 대한 권한 요청을 다시 하기 위해선, 사용자가 iOS에서 브라우저 프로세스를 완전히 종료한 이후에 다시 브라우저를 켜 같은 페이지에 접속해야만 합니다.
-- View360에서는 이러한 케이스에 대해 조금이나마 더 쉽게 대처할 수 있도록 하기 위해, 해당 케이스에서 `DEVICE_MOTION_DENIED` 타입의 에러를 
- 트리거합니다. 해당 에러를 수신했을 경우, Modal을 띄우거나 하는 방식으로 대처하실 수 있습니다. [API 문서](https://naver.github.io/egjs-view360/release/latest/doc/eg.view360.PanoViewer.ERROR_TYPE.html)를 참조해주세요.
-```js
-panoViewer.on("error", function(e) {
-  if (e.type === eg.PanoViewer.ERROR_TYPE.DEVICE_MOTION_DENIED) {
-    alert("자이로센서를 활성화시키기 위해서는 브라우저를 완전히 종료한 이후 다시 접속해주세요.");
-  }
-});
-```
+## If the user denies "Device and Orientation" permission
+- If the user denies "Device and Orientation" permission, `DeviceMotionEvent.requestPermission` put additional popup no longer and always return "denied". That means, device motion can be enabled on that page no more.
+- To query "Device and Orientation" again, there're few ways to do that, but the most promising way is to ask the user to terminate the browser completely and reopen the page.
 
-#### iPad OS 13.3 Safari에서 확인된 이슈
-- iPad OS 13.3 Safari에서 발생한 이슈로, Safari를 완전히 종료한 이후 landscape orientation인 상태에서로 Safari 브라우저를 켰을 때 orientation을 제대로 계산하지 못해 올바르지 않은 방향을 보는 경우가 있습니다.
-- 이는 Safari 브라우저의 버그로, 사용자가 페이지를 새로고침하거나 VR 모드 진입(fullscreen)이후 해제하면 제대로 orientation이 계산되어 정상화됩니다.
+#### Issue on iPad OS 13.3
+- One issue that reported on iPad OS 13.3, is that if the user terminates browser process and reopens the page again, the `screen.orientation` value returns the wrong value so gyro value 
+- To remedy this, entering fullscreen then immediately exiting works, or calling methods that block UI thread also works.
+- So, the following code or putting an alert() or prompt()
 
 # VR 관련 주의사항
 ## iOS 관련 주의사항
