@@ -68,42 +68,50 @@ var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPer
 - To query "Device and Orientation" again, there're few ways to do that, but the most promising way is to ask the user to terminate the browser completely and reopen the page.
 
 #### Issue on iPad OS 13.3
-- One issue that reported on iPad OS 13.3, is that if the user terminates browser process and reopens the page again, the `screen.orientation` value returns the wrong value so gyro value 
+- One issue that reported on iPad OS 13.3, is that if the user terminates browser process and reopens the page again, the `screen.orientation` value returns the wrong value so the view with device motion can be distorted.
 - To remedy this, entering fullscreen then immediately exiting works, or calling methods that block UI thread also works.
-- So, the following code or putting an alert() or prompt() can work with a slight visual defect.
+- So, the following code or putting an alert() or prompt() after enabling the sensor can work with a slight visual defect.
+```js
+document.documentElement.webkitRequestFullscreen();
+setTimeout(function() {
+  document.webkitExitFullscreen();
+});
+```
 
-# VR 관련 주의사항
-## iOS 관련 주의사항
-### 자이로센서 관련 주의사항 (iOS 13+)
-- View360의 경우 `enterVR()`을 호출 시 DeviceMotion이벤트의 Permission이 주어져있는지 체크하는 로직이 포함되어있습니다.
-- 만일 디바이스모션의 Permission을 기존에 체크하지 않았을 경우 `enterVR()` 호출 시점에 디바이스 모션을 허락할지에 대한 네이티브 팝업창이 뜨고, 사용자가 이를 허락하면 VR 모드에 진입할 수 있습니다.
+# Checklist for the VR feature
+## iOS related
+### iOS 13+
+- View360 includes whether device motion is enabled before entering VR.
+- If you don't include permission check before entering VR, `enterVR()` will pop up a native dialog to ask the user whether to permit device motion.
+- And as that popup is in asynchronous context, `enterVR()` will fail, which means users have to press enter VR button again.
 
-### VR 진입 후의 주의사항
-- 모바일 iOS의 경우 브라우저와 무관하게 [Fullscreen API](https://developer.mozilla.org/ko/docs/Web/Guide/DOM/Using_full_screen_mode)를 지원하지 않습니다.
-- 때문에 주소창에 의해 콘텐츠의 일부가 가려질 수 있으며, 이 때문에 iOS에서는 원만하게 VR 콘텐츠를 감상하는 것이 어렵습니다.
-- 동일한 서비스를 제공하는 네이티브 앱이 존재할 경우 이로 연결하거나, PWA를 시도해볼 수 있습니다.
+### After entering VR
+- iOS Safari doesn't support [Fullscreen API](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API) regardless of browser.
+- As fullscreen API is required feature to render VR, it's almost impossible in iOS to render VR contents properly.
+- So, you can try to connect the native iOS app with the same service if you have any, or you can try PWA.
 
 ## WebXR API & WebVR API
-- View360의 경우 WebVR API 1.1 및 WebXR API의 스펙을 둘 다 지원합니다.
-- View360은 WebXR API를 WebVR API보다 우선합니다. 즉, Oculus browser와 같이 네이티브 WebVR API가 존재하는 브라우저에서 WebXR 폴리필을 추가할 경우 WebVR API를 사용할 수 없게 되어 문제가 발생할 수 있습니다. 때문에, WebXR 폴리필을 사용하기 전에, WebVR API가 존재하는지 테스트해보는 것이 좋습니다.
+- View360 supports both WebVR API 1.1 and WebXR API.
+- View360 prefers WebXR API over WebVR. That means if you've added WebXR polyfill to your site and the user is using a browser with native WebVR API like Oculus browser, your contents can't be shown properly as native WebVR API is ignored.
+- So, you should test whether WebVR API exists before adding WebXR polyfill.
 ```js
 if (typeof navigator.getVRDisplays !== "function") {
   new WebXRPolyfill();
 }
 ```
 
-### 알려진 이슈들
-- [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill)을 이용하실 경우, iOS에서 VR모드 진입/해제시 캔버스의 크기가 변경될 수 있습니다.
-  - [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill)로 변경하시면 해결하실 수 있습니다.
-  - WebVR Polyfill을 사용하셔야 하는 경우, PanoViewer를 생성하신 엘리먼트를 대상으로 다음과 같은 스타일을 추가해주시면 해결하실 수 있습니다.
+### Known issues
+- If you're using [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill), canvas size can be changed after entering/exiting VR on iOS.
+  - You can try [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill) instead.
+  - You can try adding the following style.
 ```css
-/* "panoviewer"가 엘리먼트의 id라고 가정합니다. */
+/* Assume that "panoviewer" is id of wrapper element */
 #panoviewer canvas {
     width: 100% !important;
     height: 100% !important;
 }
 ```
 
-- [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill) 사용시 iPad13+에서 "모바일 웹 사이트 요청"시에만 VR모드에 진입 가능합니다.
-- [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill) 사용시 iPad13+에서 `allowCardboardOnDesktop: true` 옵션을 활성화하고, "데스크탑 웹 사이트 요청"시에만 VR모드에 진입 가능합니다.
-- 기기를 하늘을 향하게 하거나, 바닥을 향한 상태에서 VR모드에 진입할 경우 초기에 향하는 방향이 잘못될 수 있습니다.
+- If you're using [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill), VR only work when it's the mobile mode in iPad13+.
+- If you're using [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill), VR only work when it's the desktop mode in iPad13+ with WebXR polyfill's `allowCardboardOnDesktop: true` option.
+- When the user enters VR with the device facing sky or ground, PanoViewer can face a direction other than the front.
