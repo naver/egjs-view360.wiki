@@ -68,13 +68,21 @@ var IS_IOS13_OR_LATER = DeviceMotionEvent && typeof DeviceMotionEvent.requestPer
 
 #### iPad OS 13.3 Safari에서 확인된 이슈
 - iPad OS 13.3 Safari에서 발생한 이슈로, Safari를 완전히 종료한 이후 landscape orientation인 상태에서로 Safari 브라우저를 켰을 때 orientation을 제대로 계산하지 못해 올바르지 않은 방향을 보는 경우가 있습니다.
-- 이는 Safari 브라우저의 버그로, 사용자가 페이지를 새로고침하거나 VR 모드 진입(fullscreen)이후 해제하면 제대로 orientation이 계산되어 정상화됩니다.
+- 이는 Safari 브라우저의 버그로, UI 쓰레드를 블락하는 메소드를 호출하거나, 풀스크린 모드에 들어갔다 나온 후에 올바른 orientation값이 계산됩니다.
+- 따라서, 센서 활성화 이후 다음 코드를 사용하거나, 혹은 alert()이나 prompt()와 같은 메소드 사용하면 약간의 결함을 포함하지만 이를 해결할 수 있습니다.
+```js
+document.documentElement.webkitRequestFullscreen();
+setTimeout(function() {
+  document.webkitExitFullscreen();
+});
+```
 
 # VR 관련 주의사항
 ## iOS 관련 주의사항
 ### 자이로센서 관련 주의사항 (iOS 13+)
 - View360의 경우 `enterVR()`을 호출 시 DeviceMotion이벤트의 Permission이 주어져있는지 체크하는 로직이 포함되어있습니다.
 - 만일 디바이스모션의 Permission을 기존에 체크하지 않았을 경우 `enterVR()` 호출 시점에 디바이스 모션을 허락할지에 대한 네이티브 팝업창이 뜨고, 사용자가 이를 허락하면 VR 모드에 진입할 수 있습니다.
+- Permission을 체크하는 과정이 비동기로 일어나기 때문에, 그 경우 VR 진입은 실패하게 됩니다. 즉, 사용자는 VR 진입 버튼을 두 번 눌러야 합니다. 때문에, iOS의 경우 가급적 사용자가 VR 진입 버튼을 누르기 이전에 미리 "동작 및 방향"에 대한 권한을 미리 얻어놓는 것이 좋습니다.
 
 ### VR 진입 후의 주의사항
 - 모바일 iOS의 경우 브라우저와 무관하게 [Fullscreen API](https://developer.mozilla.org/ko/docs/Web/Guide/DOM/Using_full_screen_mode)를 지원하지 않습니다.
