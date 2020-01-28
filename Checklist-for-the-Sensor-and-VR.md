@@ -93,6 +93,7 @@ setTimeout(function() {
 
 #### Polyfill related
 - There's an issue that WebVR / WebXR polyfill's back button of Cardboard UI doesn't work on iOS.
+- You can disable that option, and use a custom layer on top of the canvas with the back button that calls `exitVR`.
 
 ## WebXR API & WebVR API
 - View360 supports both WebVR API 1.1 and WebXR API.
