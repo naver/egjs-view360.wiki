@@ -106,9 +106,8 @@ if (typeof navigator.getVRDisplays !== "function") {
 ```
 
 ### Known issues
-- If you're using [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill), canvas size can be changed after entering/exiting VR on iOS.
-  - You can try [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill) instead.
-  - You can try adding the following style.
+- If you're using [WebVR Polyfill](https://github.com/immersive-web/webvr-polyfill) or [WebXR Polyfill](https://github.com/immersive-web/webxr-polyfill), canvas size can be changed after entering/exiting VR on iOS.
+  - It can be resolved by adding the following style to your CSS.
 ```css
 /* Assume that "panoviewer" is id of wrapper element */
 #panoviewer canvas {
